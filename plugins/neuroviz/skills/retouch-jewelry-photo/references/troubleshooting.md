@@ -34,7 +34,7 @@ Quick rule for the three jewelry retouchers: **Precision to preserve, Rescue to 
 
 **Turn a sketch or design concept into a photorealistic image:** **Jewelry Design Visualizer**; **Jewelry Design Visualizer V2** adds transparent-background output (`background_settings`: `"auto"`, `"transparent"`, `"opaque"`). These accept sketches and drawings only — never a real photo.
 
-**Change the piece itself** (metal, stones, finish, shape, background, engraving): **Jewelry Modifier Pro**.
+**Change the piece itself:** small changes (a new metal or stone, removing side stones, closing a claw, engraving) can be typed into a retoucher's `user_instructions`, in any language, while it retouches. A completely new design, another type of jewelry, or edits to an image that is already finished: **Jewelry Modifier Pro**.
 
 **Make a video:**
 - Animate one photo: **Product Video Creator**
@@ -87,7 +87,7 @@ Two distinct causes with different fixes.
 - Avoid glare directly on stones; a slight angle change removes most hotspots.
 - Crop closer before hosting so the piece fills the frame — color is read from more pixels.
 - Set color explicitly instead of relying on the photo:
-  - The retouchers (**Jewelry Retoucher Precision**, **Jewelry Retoucher Rescue**, **Jewelry Retoucher Vivid**) take a `color` parameter with up to 3 reference colors (metal tone, gemstone, enamel, or any element). The picks only take effect when the instructions parameter references them as "Color #1", "Color #2", "Color #3".
+  - The retouchers (**Jewelry Retoucher Precision**, **Jewelry Retoucher Rescue**, **Jewelry Retoucher Vivid**) take Metal & Gemstone Colors: `metal_color` (one hex) plus `metal_name`, and up to 3 stone slots (`gemstone_N_type`, `gemstone_N_color`, optional `gemstone_N_cut`). With several stones, say in `user_instructions` which pick goes where.
   - **Jewelry Modifier Pro** has a `color` Custom Colors Selector for exact tones alongside its required `user_instructions`.
   - In apps that accept free-text instructions, state the color plainly: "the band is white gold, keep it cool silver-toned".
 - Re-run after the change — color fidelity usually locks in once the source reads cleanly or the color is set explicitly.

@@ -7,7 +7,7 @@ _Reach for this app when a good jewelry photo needs to become a bold, saturated 
 **Does:**
 - Retouches a single jewelry product photo into a rich, high-impact rendering with deeper shadows, stronger contrast, and more color intensity than a neutral catalog treatment. This is a deliberate look for marketing, social, and editorial use — not a lower-quality tier.
 - Retouches the stone surfaces by default (`retouch_gemstones`: dust, lint, smudges and fine scratches go, natural inclusions stay), and lets you switch that off to leave the stones exactly as photographed.
-- Accepts up to 3 reference colors (`color`) that you name in `user_instructions` ("Color #1", "Color #2"…) so specific metal, stone, or enamel tones render accurately.
+- Takes a metal pick and up to 3 gemstone picks (Metal & Gemstone Colors) so specific metal and stone tones render accurately, and makes changes typed into `user_instructions` (see "Changes to the piece").
 - Optional post-processing: place the piece on a solid-color background with a natural contact shadow, or output a fully transparent background; precise re-framing with per-side padding.
 - One result per run, output as PNG, JPG, or WebP with DPI and JPEG-quality control.
 
@@ -15,7 +15,7 @@ _Reach for this app when a good jewelry photo needs to become a bold, saturated 
 - Repair physical wear — scratches, dents, tarnish, oxidation, or dirt on the piece itself.
 - Recover blurry, dark, or otherwise poor photos. It enhances real detail; it cannot invent what the source does not show.
 - Output above about 16 megapixels (4K sizes top out there; HQ is about 4 Mpx, SD about 1 Mpx).
-- Place jewelry on a model, build styled scenes, or change the design (swap metals/stones, resize, add or remove elements).
+- Place jewelry on a model, build styled scenes, or turn the piece into a completely new design or a different type of jewelry (that is **Jewelry Modifier Pro**). Smaller changes are fine: see "Changes to the piece" below.
 
 ## Choose it / don't choose it
 
@@ -27,8 +27,13 @@ _Reach for this app when a good jewelry photo needs to become a bold, saturated 
 | Neutral, faithful catalog look | Use **Jewelry Retoucher Precision** (faithful, up to 16 Mpx) |
 | Blurry, dark, low-quality source, or a worn/scratched/tarnished piece | Use **Jewelry Retoucher Rescue** |
 | Styled scenes and creative backgrounds in the same rich look | Use **Creative Jewelry Photographer Vivid** |
-| Change metal, stones, finish, or design | Use **Jewelry Modifier Pro** |
+| A new metal or stone, removing side stones, closing a claw | **Choose it**: describe the change in `user_instructions` |
+| A completely new design or a different type of jewelry | Use **Jewelry Modifier Pro** |
 | Show the piece on a person | Use **Rings Try On** / **Earrings Try On** / **Necklace Try - On** / **Bracelet Try-ON** / **Watch Try-On** |
+
+## Changes to the piece
+
+Type a change into `user_instructions`, in any language, and the retoucher makes it while it retouches: metal or stone colour or type ("Make it white gold", "Change the center stone to a blue sapphire"), removing or adding a part ("Remove the small side stones"), closing an open claw, straightening a bent piece, engraving. Colour and type changes are the most reliable; structural changes such as removing stones can come out differently from run to run, so check the result before publishing and re-run if needed. Only a completely new design or a different type of jewelry gets a warning: send those to **Jewelry Modifier Pro**.
 
 ## Inputs that make or break the result
 
@@ -44,7 +49,7 @@ _Reach for this app when a good jewelry photo needs to become a bold, saturated 
 1. One sharp, in-focus product photo, ≥2000px, piece filling the frame (crop before hosting if not).
 2. Neutral lighting, neutral background, no glare across stone tables, piece physically clean.
 3. `retouch_gemstones` matches intent: `true` (default) for cleaned stone surfaces with natural inclusions kept, `false` to leave the stones exactly as photographed.
-4. If exact tones matter: `color` set AND `user_instructions` maps each "Color #N" to its element; otherwise `user_instructions` empty.
+4. If exact tones matter, set them in Metal & Gemstone Colors (with several stones, say in `user_instructions` which pick goes where); otherwise `user_instructions` stays empty unless you want a change to the piece.
 5. Transparency requested -> `bg_mode: "transparent"` with `extension` `"png"` or `"webp"`, never `"jpg"`.
 
 ## Parameter playbook
@@ -55,8 +60,9 @@ Exact names and values from the schema. Omitted optionals use their defaults.
 |---|---|---|---|
 | `input_image_1` | image_url | — | required; HTTPS URL |
 | `retouch_gemstones` | boolean | `true` | `true` cleans the stone surfaces and keeps inclusions, `false` leaves the stones exactly as photographed |
-| `color` | string | `"Not Selected"` | up to 3 reference colors; name them in `user_instructions` as "Color #1"… |
-| `user_instructions` | string | empty | ONLY for mapping custom colors to elements; otherwise leave blank |
+| `metal_color`, `metal_name` | string | empty | the metal pick: one hex plus its name (e.g. `"#d4a574"`, `"Rose Gold"`); send both |
+| `gemstone_N_type`, `gemstone_N_color`, `gemstone_N_cut` (N = 1–3) | string | `"Not Selected"`, empty, `"Not Selected"` | stone slot N: type enum (switches the slot on), hex color, optional cut enum (`"Not Selected"` keeps the cut as photographed) |
+| `user_instructions` | string | empty | blank for normal retouching; otherwise a change to the piece ("Make it white gold"), or which colour pick goes where |
 | `image_size` | string | `"Square SD"` | `"Auto SD"`, `"Square SD"`, `"Portrait 4:3 SD"`, `"Portrait 16:9 SD"`, `"Landscape 4:3 SD"`, `"Landscape 16:9 SD"`, `"Auto HQ"`, `"Square HQ"`, `"Portrait 4:3 HQ"`, `"Portrait 16:9 HQ"`, `"Landscape 4:3 HQ"`, `"Landscape 16:9 HQ"`, `"Auto 4K"`, `"Square 4K"`, `"Portrait 4:3 4K"`, `"Portrait 16:9 4K"`, `"Landscape 4:3 4K"`, `"Landscape 16:9 4K"` |
 | `bg_mode` | string | `"off"` | `"off"`, `"solid"`, `"transparent"` (+3 credits when not off) |
 | `bg_color` | string | `"#ffffff"` | hex color, used with `bg_mode: "solid"` |
@@ -80,11 +86,11 @@ SD sizes render about 1 Mpx, HQ about 4 Mpx, 4K about 16 Mpx (a 4K run takes 2 t
 {"input_image_1": "https://example.com/emerald-pendant.jpg", "retouch_gemstones": false, "image_size": "Square HQ"}
 ```
 
-**Recipe 3 — exact metal tone enforced via reference color:**
+**Recipe 3 — exact metal tone (or a new metal) via the metal pick:**
 ```json
-{"input_image_1": "https://example.com/band.jpg", "color": "#e8c39e", "user_instructions": "The band metal is Color #1.", "image_size": "Auto HQ"}
+{"input_image_1": "https://example.com/band.jpg", "metal_color": "#e8c39e", "metal_name": "Rose Gold", "image_size": "Auto HQ"}
 ```
-Color picks only take effect when `user_instructions` names them ("Color #1", "Color #2", "Color #3"). If a background color is also selected there is no need to mention the background in the instructions.
+The pick overrides the tone read from the photo, so the same two fields also change the metal. With several stones, add one line to `user_instructions` saying which pick goes where; a selected background color never needs mentioning.
 
 **Recipe 4 — transparent cut-out asset for compositing:**
 ```json
@@ -99,7 +105,7 @@ Color picks only take effect when `user_instructions` names them ("Color #1", "C
 ## Common failures -> cause -> fix
 
 - **Jewelry details came back changed / "completely different piece"** -> the subject was too small in the frame, so unresolvable detail was reconstructed -> crop tight to the piece before hosting and pass the cropped URL; use the sharpest source available (≥2000px).
-- **Metal or stone color is wrong** -> colored ambient light, colored background reflections, glare, or too few pixels on the piece -> reshoot/choose a neutrally lit photo on a plain background, crop closer, and set the tone explicitly via `color` + `user_instructions` ("the band is Color #1") instead of relying on the photo.
+- **Metal or stone color is wrong** -> colored ambient light, colored background reflections, glare, or too few pixels on the piece -> reshoot/choose a neutrally lit photo on a plain background, crop closer, and set the tone explicitly in Metal & Gemstone Colors instead of relying on the photo.
 - **Gemstones look too clean / lost their real character** -> the result is generated; `retouch_gemstones: true` (the default) cleans the stone surfaces and keeps inclusions -> re-run with `retouch_gemstones: false` to leave the stones exactly as photographed.
 - **Stone looks glassy or lost its cut** -> facets were not visible in the source (soft focus, glare across the table, underexposure, stone too small in frame) -> straight-on shot, diffused light, sharp focus, tighter crop. If the source is dark overall, brighten it before hosting or switch to **Jewelry Retoucher Rescue**.
 - **Result looks fake, plastic, or over-processed** -> low-resolution or soft source gives the app too little real texture to enhance -> supply a sharper, larger photo (≥2000px, piece filling the frame, even diffused light). This one change fixes most cases.
@@ -108,7 +114,7 @@ Color picks only take effect when `user_instructions` names them ("Color #1", "C
 - **Scratches, tarnish, or dirt still visible** -> this app polishes good photos, it does not repair physical wear -> route to **Jewelry Retoucher Rescue**.
 - **Output too saturated / too contrasty** -> that is this app's intended character -> for a natural, true-to-the-piece rendering use **Jewelry Retoucher Precision**.
 - **Fine detail soft, or a larger file is needed** -> pick a 4K `image_size` (about 16 Mpx) with a sharp source photo; for a neutral, faithful rendering use **Jewelry Retoucher Precision**.
-- **Result looks overdone after free-text instructions** -> `user_instructions` here is only for mapping custom colors, not general retouch direction -> resend with `user_instructions` empty unless `color` is set.
+- **Result looks overdone after free-text instructions** -> general retouch directions in `user_instructions` duplicate what the app already does -> resend with `user_instructions` empty, or holding only the change you want or which colour pick goes where.
 - **Transparent background came back flattened** -> JPEG cannot hold transparency -> use `bg_mode: "transparent"` with `extension: "png"` or `"webp"`.
 
 ## Cost notes

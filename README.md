@@ -7,16 +7,18 @@ The plugin has two parts:
 - **The NeuroViz connector**, `https://app.neuroviz.ai/mcp`. You sign in once with your NeuroViz account. There are no keys or passwords in this repository.
 - **Three skills**: `retouch-jewelry-photo`, `virtual-try-on` and `product-video`. They tell the assistant when NeuroViz fits and how to pick the right tool for your photo, so it reaches for NeuroViz when you ask for a retouch, a try-on or a video, without you naming it.
 
-You need a NeuroViz account, which you can make at [app.neuroviz.ai](https://app.neuroviz.ai). Each job uses credits from that account, and the assistant tells you the cost before anything runs.
+You need a NeuroViz account, which you can make at [app.neuroviz.ai](https://app.neuroviz.ai). Each job uses credits from that account. To approve every job before it starts, say so in your message: "tell me the cost before you run anything."
 
 ## Install
 
 ### Claude (web and desktop)
 
 1. Open [Customize > Plugins](https://claude.ai/customize/plugins).
-2. Choose **Add**, then **Add marketplace**, and enter `neurovizAI/neuroviz-plugin`.
-3. Add **NeuroViz** from the list.
-4. Open the plugin's **Connectors** tab, connect NeuroViz and sign in with your NeuroViz account.
+2. Choose **Add**, then **Add marketplace**, then **Add from a repository**.
+3. In the URL field, type `neurovizAI/neuroviz-plugin`, pick it from the list and choose **Sync**.
+4. The plugin now shows up in the list. Open it and choose **Add**.
+5. Under **Connectors**, next to neuroviz, choose **Connect**. Leave the address and sign-in settings as they are, choose **Continue**, then **Add**.
+6. A NeuroViz page opens. Sign in if you need to and choose **Approve**. Back in Claude, the connector says **Connected**.
 
 The plugin then shows up in Claude Code too, on the same account. On Team and Enterprise plans, an Owner may need to allow the marketplace or add the connector first.
 

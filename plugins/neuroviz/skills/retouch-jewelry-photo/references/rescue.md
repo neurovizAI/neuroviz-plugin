@@ -8,7 +8,7 @@ _Reach for this app when the photo is rough (blurry, dark, noisy, low-res, glary
 
 **Will NOT do:**
 - Guarantee exact preservation of fine detail on very rough sources — reconstruction interprets what it cannot see clearly; that is the trade that lets it clean up damage.
-- Extract jewelry from a photo where a person is wearing it, place jewelry on a model, build styled scenes, or make structural design changes (add/remove stones, resize, swap stone types).
+- Extract jewelry from a photo where a person is wearing it, place jewelry on a model, build styled scenes, or turn the piece into a completely new design or a different type of jewelry (that is **Jewelry Modifier Pro**). Smaller changes are fine: see "Changes to the piece" below.
 - Fix in one pass every case of extreme damage or extreme photo quality — severe sources may need a clearer angle plus targeted instructions.
 
 ## Choose it / don't choose it
@@ -22,11 +22,15 @@ Choose Rescue when **either** is true: the photo is poor, OR the piece has visib
 | Bold, saturated marketing look from an already-clean photo | **Jewelry Retoucher Vivid** |
 | Jewelry on a model / try-on | **Rings Try On**, **Earrings Try On**, **Necklace Try - On**, **Bracelet Try-ON**, or **Watch Try-On** |
 | Creative scenes or styled backgrounds | **Creative Jewelry Photographer Vivid** |
-| Structural design changes (stone type swap, add/remove elements, resize) | **Jewelry Modifier Pro** (COLOR changes are fine here — describe them in `user_instructions`) |
+| A completely new design or a different type of jewelry | **Jewelry Modifier Pro** (smaller changes, such as a new metal or stone, removing side stones or closing a claw, work here: put them in `user_instructions`) |
 | Fine manual control over processing strength | **AI Photo Editor Pro – Retouching & Editing V2** |
-| Loose (unset) gemstones, or a job needing 4–5 reference colors | **Jewelry Retoucher Rescue (Legacy)** — the only retoucher with a `loose_gemstones` mode and 5 color slots |
+| Loose (unset) gemstones, or a job needing 4–5 reference colors | Not available: the only retoucher with a `loose_gemstones` mode and 5 color slots, Jewelry Retoucher Rescue (Legacy), was retired on 2026-11-02 |
 
 Decision quick-check: rough photo OR rough piece -> Rescue. Sharp photo AND clean piece -> **Jewelry Retoucher Precision**. Finished render needing a tweak -> **Jewelry Modifier Pro**.
+
+## Changes to the piece
+
+Type a change into `user_instructions`, in any language, and the retoucher makes it while it retouches: metal or stone colour or type ("Make it white gold", "Change the center stone to a blue sapphire"), removing or adding a part ("Remove the small side stones"), closing an open claw, straightening a bent piece, engraving. Colour and type changes are the most reliable; structural changes such as removing stones can come out differently from run to run, so check the result before publishing and re-run if needed. Only a completely new design or a different type of jewelry gets a warning: send those to **Jewelry Modifier Pro**.
 
 ## Inputs that make or break the result
 
@@ -51,8 +55,8 @@ Exact names and enum values (copy enum strings exactly; off-spec values are reje
   - STANDARD: `"auto"` (keep the input's shape; the default when STANDARD is sent without it) or a ratio — `"1:1"`, `"3:4"`, `"4:3"`, `"16:9"`, `"9:16"`, `"2:3"`, `"3:2"`, `"2:1"`, `"1:2"`, `"20:9"`, `"9:20"`, `"19.5:9"`, `"9:19.5"`. A pixel size sent with STANDARD becomes its nearest ratio.
 - `resolution` (string, STANDARD only, default `"1K"`): `"1K"` (about 1 megapixel) | `"2K"` (about 4 megapixels). PRO ignores it.
 - `render_image_quality` (string): PRO `"low"` | `"medium"` | `"high"` | `"xhigh"` | `"max"` (default `"high"`); STANDARD `"low"` | `"medium"` (default `"low"` when STANDARD is sent without it; higher values render at medium). Main quality/price lever (see Cost notes).
-- `user_instructions` (string, default `""`, any language): short targeted directives — color mapping ("Color #1 is the prongs"), specific fixes ("remove the glare on the center stone"), background requests ("deep navy background"), or details to protect. Keep it specific; do not stack generic "retouch it nicely" text.
-- `color` (string, default `"Not Selected"`): up to 3 reference colors for metal/gemstone/enamel. They only take effect when `user_instructions` references them as "Color #1", "Color #2", "Color #3".
+- `user_instructions` (string, default `""`, any language): short targeted directives — a change to the piece ("Make it white gold", "Change the center stone to a blue sapphire", "Remove the small side stones"), which colour pick goes where ("Gemstone #1 is the center stone"), specific fixes ("remove the glare on the center stone"), background requests ("deep navy background"), or details to protect. Keep it specific; do not stack generic "retouch it nicely" text.
+- Metal & Gemstone Colors: the metal pick is `metal_color` (one hex, e.g. `"#d4a574"`) plus `metal_name` (its name, e.g. `"Rose Gold"`; send both, or the metal can be misnamed); up to 3 stone slots take `gemstone_N_type` (enum, copy it exactly; it switches the slot on), `gemstone_N_color` (hex) and an optional `gemstone_N_cut` (enum; `"Not Selected"` keeps the cut as photographed). Picks override what the app reads from the photo, so they also change a piece (a white-gold pick on a yellow-gold ring makes it white gold). With several stones or metals, say in `user_instructions` which pick goes where ("Gemstone #1 is the center stone").
 - `bg_mode` (string, default `"off"`): `"off"` | `"solid"` | `"transparent"` (+3 credits for solid/transparent); `bg_color` (string, default `"#ffffff"`); `bg_shadow` (boolean, default `true`, free) adds a natural contact shadow on solid backgrounds.
 - `framing_enabled` (boolean, default `false`) + `framing_pad_top` / `framing_pad_right` / `framing_pad_bottom` / `framing_pad_left` (numbers 0–100, default 15): crop-and-reframe with per-side padding as percent of the item's longest side; keeps the selected `aspect_ratio`, never scales the item. Free.
 - `retouch_gemstones` (boolean, default `true`): `true` retouches the stone surfaces carefully (dust, lint, smudges, fine scratches) and keeps natural inclusions; `false` leaves the stones exactly as photographed (metal and background are still retouched).
@@ -87,7 +91,7 @@ Exact names and enum values (copy enum strings exactly; off-spec values are reje
 ## Common failures -> cause -> fix
 
 - **Fine detail changed (stone count, shapes, small elements)** -> reconstruction interprets what the source does not show clearly; loose framing and low resolution amplify it -> crop tightly, provide ≥2000 px on the shortest side, and name the critical details to keep in `user_instructions`; if the source is actually sharp and the piece clean, run **Jewelry Retoucher Precision** instead.
-- **Metal color came out wrong (e.g., yellow gold turned white)** -> piece too small in frame plus colored light/background, so color was read from too few, tinted pixels -> crop closer; reshoot in neutral light; or set a reference color and map it ("Color #1 is the band, yellow gold").
+- **Metal color came out wrong (e.g., yellow gold turned white)** -> piece too small in frame plus colored light/background, so color was read from too few, tinted pixels -> crop closer; reshoot in neutral light; or pick the metal in Metal & Gemstone Colors (`metal_color` + `metal_name`).
 - **Result reads as fake / plastic / "false jewellery"** -> very low-res or soft source left nothing real to enhance, so surfaces were rebuilt smooth -> supply a larger, sharper source (≥2000 px shortest side) with the piece filling the frame; do not pre-cut the background — background handling is automatic.
 - **Wrong stone shapes reported (e.g., pears/marquise rendered as ovals)** -> source too small and low-quality for the cuts to read -> provide a higher-resolution source above ~2000×2000 and re-run.
 - **Orientation wrong in output** -> rotated source and/or excess empty background -> rotate the file upright and crop close before hosting.
@@ -123,4 +127,4 @@ Exact names and enum values (copy enum strings exactly; off-spec values are reje
 - Regeneration costs less than a first run: PRO `1024x1024` `"high"` regenerates for 7 and `2048x2048` `"high"` for 14; STANDARD 1K low / 1K medium / 2K low / 2K medium for 7 / 10 / 10 / 12; `bg_mode` adds 3 and `debanding` 1.
 - The charge is base + every matching rule; call `estimate_run_cost` for the exact number before costly high-res runs.
 
-Spending strategy: run PRO `"low"` at a 1024-class size first (5 credits) to check whether the source is recoverable and the framing/instructions are right, then re-run the winning parameter set once at the target model, size and quality. A `3840x2160` `"high"` run costs 12x the triage pass — never iterate there. This is also the cheapest retoucher to experiment with overall: its 5-credit floor undercuts both **Jewelry Retoucher Precision** (20) and **Jewelry Retoucher Rescue (Legacy)** (25).
+Spending strategy: run PRO `"low"` at a 1024-class size first (5 credits) to check whether the source is recoverable and the framing/instructions are right, then re-run the winning parameter set once at the target model, size and quality. A `3840x2160` `"high"` run costs 12x the triage pass — never iterate there. This is also the cheapest retoucher to experiment with overall: its 5-credit floor undercuts **Jewelry Retoucher Precision** (20).
