@@ -4,7 +4,7 @@ _Reach for this app when the source photo is sharp and well-lit AND the piece it
 
 ## What it does — and what it will NOT do
 
-**Does:** High-fidelity retouching of professionally photographed, physically clean jewelry. It polishes metal, enhances lighting, and preserves fine engraving, prong texture, and gemstone facets exactly as photographed. Output is a clean product image (white/solid/transparent background options) at up to 16 Mpx native resolution — no upscaling. Accepts all jewelry types including watches and timepieces (dial close-ups, full watch shots, watch-and-strap photos). Takes a metal pick and up to 3 gemstone picks (Metal & Gemstone Colors) for exact tones, and makes changes typed into `user_instructions`.
+**Does:** High-fidelity retouching of professionally photographed, physically clean jewelry. It polishes metal, enhances lighting, and preserves fine engraving, prong texture, and gemstone facets exactly as photographed. Output is a clean product image (white/solid/transparent background options) at up to 16 Mpx native resolution — no upscaling. Accepts all jewelry types including watches and timepieces (dial close-ups, full watch shots, watch-and-strap photos). Loose (unset) gemstones work too: a photo of a stone on its own needs no separate mode. Takes a metal pick and up to 3 gemstone picks (Metal & Gemstone Colors) for exact tones, and makes changes typed into `user_instructions`.
 
 **Will NOT do:**
 - Repair or remove physical imperfections — deep scratches, dents, tarnish, oxidation, dirt, heavy fingerprints stay visible. That is by design: its goal is faithful precision, so a worn or dirty piece comes back worn and dirty.

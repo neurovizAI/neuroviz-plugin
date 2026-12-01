@@ -5,7 +5,7 @@ _Reach for this app when a good jewelry photo needs to become a bold, saturated 
 ## What it does — and what it will NOT do
 
 **Does:**
-- Retouches a single jewelry product photo into a rich, high-impact rendering with deeper shadows, stronger contrast, and more color intensity than a neutral catalog treatment. This is a deliberate look for marketing, social, and editorial use — not a lower-quality tier.
+- Retouches a single jewelry product photo into a rich, high-impact rendering with deeper shadows, stronger contrast, and more color intensity than a neutral catalog treatment. This is a deliberate look for marketing, social, and editorial use — not a lower-quality tier. Loose (unset) gemstones work too: a photo of a stone on its own needs no separate mode.
 - Retouches the stone surfaces by default (`retouch_gemstones`: dust, lint, smudges and fine scratches go, natural inclusions stay), and lets you switch that off to leave the stones exactly as photographed.
 - Takes a metal pick and up to 3 gemstone picks (Metal & Gemstone Colors) so specific metal and stone tones render accurately, and makes changes typed into `user_instructions` (see "Changes to the piece").
 - Optional post-processing: place the piece on a solid-color background with a natural contact shadow, or output a fully transparent background; precise re-framing with per-side padding.
