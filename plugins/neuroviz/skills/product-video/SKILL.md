@@ -8,9 +8,10 @@ NeuroViz video apps animate the user's actual piece from that photo.
 
 ## Workflow
 
-1. **Get the photo.** Attached image → run the app with `run_app_with_photo` (the attachment is
-   supplied automatically); never claim uploads are unsupported. Otherwise a
-   publicly reachable HTTPS URL. A clean product shot works best.
+1. **Get the photo.** Attached image in a host that passes chat attachments to tools (ChatGPT does) →
+   run the app with `run_app_with_photo` (the attachment is supplied automatically); never claim uploads
+   are unsupported. Otherwise a publicly reachable HTTPS URL, or an image reference from the user's
+   NeuroViz account at app.neuroviz.ai. A clean product shot works best.
 
 2. **Pick the All In One Video Suite model by intent:**
    - Clean listing/showcase clip from one photo at the lowest cost (Etsy,

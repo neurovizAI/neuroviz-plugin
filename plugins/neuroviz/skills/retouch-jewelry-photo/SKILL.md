@@ -9,12 +9,13 @@ professional jewelry pipeline, so the result keeps their actual piece.
 
 ## Workflow
 
-1. **Get the photo.** If the user attached an image in this conversation, run the app with
-   `run_app_with_photo` — the attachment is supplied to it automatically, so you
-   only choose the app and its non-image parameters. Never tell the user that
-   uploads are unsupported. Otherwise ask
-   for a publicly reachable HTTPS URL of the photo. Do not ask the user to
-   upload anywhere else.
+1. **Get the photo.** If the user attached an image and your host passes chat
+   attachments to tools (ChatGPT does), run the app with `run_app_with_photo` —
+   the attachment is supplied to it automatically, so you only choose the app
+   and its non-image parameters. Never tell the user that uploads are
+   unsupported. Otherwise (most hosts other than ChatGPT do not pass attachments
+   today) ask for a publicly reachable HTTPS URL of the photo, or an image
+   reference from the user's NeuroViz account at app.neuroviz.ai.
 
 2. **Choose the retoucher — never guess.** Call `get_app_guide` for the
    candidate app before recommending or running it. The three retouchers differ
@@ -41,8 +42,9 @@ professional jewelry pipeline, so the result keeps their actual piece.
 4. **Price it before running.** Call `estimate_run_cost` with the intended
    parameters and tell the user the credit cost. Higher output tiers cost more.
 
-5. **Run.** Attached photo → `run_app_with_photo` (app_id + non-image
-   parameters). Image URL → `run_app` with the image parameter set to the URL.
+5. **Run.** Attached photo in a host that passes attachments → `run_app_with_photo`
+   (app_id + non-image parameters). Image URL or reference → `run_app` with the
+   image parameter set to it.
    Either returns a `run_id` immediately.
 
 6. **Wait for the result.** Poll `get_run` with `wait_seconds=20` until the

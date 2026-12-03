@@ -9,9 +9,10 @@ photo, onto a model photo.
 
 ## Workflow
 
-1. **Get the product photo.** Attached image → run the app with `run_app_with_photo` (the attachment is
-   supplied automatically); never claim uploads are unsupported. Otherwise ask for a publicly reachable HTTPS URL. A clean
-   product shot of the piece alone works best.
+1. **Get the product photo.** Attached image in a host that passes chat attachments to tools (ChatGPT does) →
+   run the app with `run_app_with_photo` (the attachment is supplied automatically); never claim uploads are
+   unsupported. Otherwise ask for a publicly reachable HTTPS URL, or an image reference from the user's NeuroViz
+   account at app.neuroviz.ai. A clean product shot of the piece alone works best.
 
 2. **Pick the app by jewelry type** — one app per category:
    - Ring → **Rings Try On** (`7587c544-92e2-45c6-afa7-298fd476ae79`)
