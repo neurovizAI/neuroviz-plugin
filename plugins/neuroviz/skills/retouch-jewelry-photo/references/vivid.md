@@ -24,7 +24,7 @@ _Reach for this app when a good jewelry photo needs to become a bold, saturated 
 | Instagram/Pinterest creative, ad hero image, editorial shot with mood | **Choose it** |
 | Need a transparent PNG or solid-color background straight out of the run | **Choose it** |
 | Listing where the stones must stay exactly as shot | **Choose it**, set `retouch_gemstones: false` |
-| Neutral, faithful catalog look | Use **Jewelry Retoucher Precision** (faithful, up to 16 Mpx) |
+| Neutral, faithful catalog look | Use **Jewelry Retoucher Precision** (faithful, up to 64 Mpx) |
 | Blurry, dark, low-quality source, or a worn/scratched/tarnished piece | Use **Jewelry Retoucher Rescue** |
 | Styled scenes and creative backgrounds in the same rich look | Use **Creative Jewelry Photographer Vivid** |
 | A new metal or stone, removing side stones, closing a claw | **Choose it**: describe the change in `user_instructions` |
@@ -60,6 +60,7 @@ Exact names and values from the schema. Omitted optionals use their defaults.
 |---|---|---|---|
 | `input_image_1` | image_url | — | required; HTTPS URL |
 | `retouch_gemstones` | boolean | `true` | `true` cleans the stone surfaces and keeps inclusions, `false` leaves the stones exactly as photographed |
+| `keep_background` | boolean | `false` | `true` keeps the photo's own background, surface and lighting; the jewelry still gets the full retouch, and dust, lint and small marks on the background are cleaned. `false` removes the background and places the piece on a clean white background. With `true`, `bg_mode` is ignored (treated as `"off"` and never charged), `bg_shadow` and framing do nothing, and an `image_size` shape other than the photo's extends the setting to fill the frame (free) |
 | `metal_color`, `metal_name` | string | empty | the metal pick: one hex plus its name (e.g. `"#d4a574"`, `"Rose Gold"`); send both |
 | `gemstone_N_type`, `gemstone_N_color`, `gemstone_N_cut` (N = 1–3) | string | `"Not Selected"`, empty, `"Not Selected"` | stone slot N: type enum (switches the slot on), hex color, optional cut enum (`"Not Selected"` keeps the cut as photographed) |
 | `user_instructions` | string | empty | blank for normal retouching; otherwise a change to the piece ("Make it white gold"), or which colour pick goes where |
@@ -107,6 +108,7 @@ The pick overrides the tone read from the photo, so the same two fields also cha
 - **Jewelry details came back changed / "completely different piece"** -> the subject was too small in the frame, so unresolvable detail was reconstructed -> crop tight to the piece before hosting and pass the cropped URL; use the sharpest source available (≥2000px).
 - **Metal or stone color is wrong** -> colored ambient light, colored background reflections, glare, or too few pixels on the piece -> reshoot/choose a neutrally lit photo on a plain background, crop closer, and set the tone explicitly in Metal & Gemstone Colors instead of relying on the photo.
 - **Gemstones look too clean / lost their real character** -> the result is generated; `retouch_gemstones: true` (the default) cleans the stone surfaces and keeps inclusions -> re-run with `retouch_gemstones: false` to leave the stones exactly as photographed.
+- **Background was replaced, but the listing needs the photo's own setting (a styled surface, a display, props)** -> by default the background is removed and the piece is placed on clean white -> resubmit with `"keep_background": true`; no instructions are needed.
 - **Stone looks glassy or lost its cut** -> facets were not visible in the source (soft focus, glare across the table, underexposure, stone too small in frame) -> straight-on shot, diffused light, sharp focus, tighter crop. If the source is dark overall, brighten it before hosting or switch to **Jewelry Retoucher Rescue**.
 - **Result looks fake, plastic, or over-processed** -> low-resolution or soft source gives the app too little real texture to enhance -> supply a sharper, larger photo (≥2000px, piece filling the frame, even diffused light). This one change fixes most cases.
 - **Sparkle or extra "stones" appeared that aren't on the piece** -> dust, polishing compound, or debris in channels/prongs read as tiny stones -> physically clean the piece and reshoot; a higher-resolution source also disambiguates specks from stones. Never publish a result showing stones the item does not have.

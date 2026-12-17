@@ -5,7 +5,7 @@ NeuroViz retouches jewelry and product photos, shows your piece worn on a model,
 The plugin has two parts:
 
 - **The NeuroViz connector**, `https://app.neuroviz.ai/mcp`. You sign in once with your NeuroViz account. There are no keys or passwords in this repository.
-- **Three skills**: `retouch-jewelry-photo`, `virtual-try-on` and `product-video`. They tell the assistant when NeuroViz fits and how to pick the right tool for your photo, so it reaches for NeuroViz when you ask for a retouch, a try-on or a video, without you naming it.
+- **Skills** for retouching (`retouch-jewelry-photo`), try-on (`virtual-try-on`) and video (`product-video`), plus styled scenes (`jewelry-scenes-and-renders`) in Codex and ChatGPT. They tell the assistant when NeuroViz fits and how to pick the right tool for your photo, so it reaches for NeuroViz when you ask for a retouch, a try-on or a video, without you naming it.
 
 You need a NeuroViz account, which you can make at [app.neuroviz.ai](https://app.neuroviz.ai). Each job uses credits from that account. To approve every job before it starts, say so in your message: "tell me the cost before you run anything."
 
@@ -33,7 +33,7 @@ In Claude, share your photo as a link. A photo attached to your message doesn't 
 /plugin install neuroviz@neuroviz-plugins
 ```
 
-Then type `/mcp`, pick **neuroviz**, choose **Authenticate** and approve in your browser. From a terminal, the same two steps are `claude plugin marketplace add neurovizAI/neuroviz-plugin` and `claude plugin install neuroviz@neuroviz-plugins`.
+Then type `/mcp`, pick **neuroviz**, choose **Authenticate** and approve in your browser. From a terminal, the same two steps are `claude plugin marketplace add neurovizAI/neuroviz-plugin` and `claude plugin install neuroviz@neuroviz-plugins`. The plugin needs Claude Code 2.1.76 or later (run `claude update` if the install says the manifest is invalid).
 
 ### Codex, and Work mode in the ChatGPT desktop app
 
@@ -50,7 +50,7 @@ We're working on a listing in ChatGPT's plugin directory, which will install the
 
 1. Go to [chatgpt.com/plugins](https://chatgpt.com/plugins), select **+**, then **Add custom MCP server**.
 2. Name it NeuroViz and enter `https://app.neuroviz.ai/mcp`. Set authentication to OAuth, choose **Create as a plugin**, and sign in with your NeuroViz account.
-3. At [chatgpt.com/skills](https://chatgpt.com/skills), choose **Add** and upload each skill ZIP from [`downloads/`](downloads/): `retouch-jewelry-photo.zip`, `virtual-try-on.zip` and `product-video.zip`.
+3. At [chatgpt.com/skills](https://chatgpt.com/skills), choose **Add** and upload each skill ZIP from [`downloads/`](downloads/): `retouch-jewelry-photo.zip`, `virtual-try-on.zip`, `product-video.zip` and `jewelry-scenes-and-renders.zip`.
 
 In ChatGPT you can attach the photo straight to your message.
 
@@ -77,10 +77,11 @@ Write to support@neuroviz.ai or visit [neuroviz.ai/help](https://neuroviz.ai/hel
 
 | Path | What it is |
 |---|---|
-| `plugins/neuroviz/` | The plugin: the three skills, the logos, and the manifest and connector files each assistant reads (`.claude-plugin/plugin.json` and `.mcp.json` for Claude, `plugin.json` and `mcp.json` for ChatGPT and Codex) |
+| `plugins/neuroviz/` | The plugin for Claude: its manifest (`.claude-plugin/plugin.json`), the connector entry (`.mcp.json`), the three skills and the logo |
+| `plugins/neuroviz-codex/` | The plugin for Codex and the ChatGPT desktop app: its manifest (`plugin.json`), the connector entry (`mcp.json`), four skills and the logos |
 | `.claude-plugin/marketplace.json` | The marketplace Claude reads |
 | `.agents/plugins/marketplace.json` | The marketplace Codex and the ChatGPT desktop app read |
-| `downloads/` | The plugin as a ZIP for Claude's **Upload plugin**, and each skill as its own ZIP |
+| `downloads/` | The Claude plugin as a ZIP for Claude's **Upload plugin**, and each ChatGPT skill as its own ZIP |
 
 We build this repository from NeuroViz's own source, so these are the same skills our server uses, and each build replaces what's here. If something is wrong or missing, open an issue or write to support@neuroviz.ai rather than sending a pull request.
 

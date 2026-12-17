@@ -6,7 +6,7 @@ _Reach for this app when the video must look premium at a moderate price: one or
 
 **Does:**
 - Animates a single First Frame, or transitions First Frame → Last Frame across the clip (before/after, angle to angle, studio to lifestyle).
-- **Turns from one photo**: with `movement: "rotate_360"` and no last frame, the camera turns slowly in one direction. The turn can cover less than a full circle and may not end on the first frame, and the unseen back is invented. For a real front-to-back turn, supply the back photo (next point).
+- **Turns from one photo**: with `movement: "rotate_360"` and no last frame, the camera makes one complete turn in one direction at a brisk, even pace and comes round to the front at the end (since 2026-12-13). The last moment can differ slightly from the first frame, so it is not a guaranteed seamless loop, and the unseen back is invented. The turn fills the clip, so a longer `video_duration` turns more slowly; asking for a slow spin in `custom_instructions` does not slow it down. For a real front-to-back turn, supply the back photo (next point).
 - Produces a **correct front-to-back turn** when the Last Frame is a real photo of the BACK of the same item and `back_side_image` is `true`.
 - Outputs MP4 at **HD** (the native render) or **2K** (the same clip redrawn at about 3.7 megapixels for finer detail), any whole number of seconds from **5 to 15**. The canvas follows the first frame's shape.
 - Every video has a soundtrack. `generate_audio: true` asks for sound design that fits the scene (no speech); `false` keeps it to quiet ambience with no music or speech. Either way it costs nothing extra.
@@ -22,7 +22,7 @@ _Reach for this app when the video must look premium at a moderate price: one or
 | Situation | Verdict |
 |---|---|
 | Premium product video where camera control and product fidelity matter | **Choose it** |
-| A slow turn from one photo (not a guaranteed full loop) | **Choose it** (`rotate_360`, no last frame) |
+| A full turn from one photo (not a guaranteed seamless loop) | **Choose it** (`rotate_360`, no last frame; 10 s for a calmer turn) |
 | Correct back-side turn | **Choose it** (front + real back photo + `back_side_image: true`) |
 | First-to-last transition of the same subject | **Choose it** |
 | Cheapest possible clip from one photo | Don't — **All In One Video Suite** (SD) |
@@ -43,13 +43,13 @@ _Reach for this app when the video must look premium at a moderate price: one or
 | `first_frame` | image_url | HTTPS URL | — | **Required** |
 | `last_frame` | image_url | HTTPS URL | `""` | Optional; **required when `back_side_image` is `true`** |
 | `back_side_image` | boolean | `true` / `false` | `false` | `true` = Last Frame is the real BACK; one continuous front-to-back turn |
-| `movement` | string | `rotate_360`, `rotate_90`, `zoom`, `no_camera_motion`, comma-joined | `""` | Rotations and `no_camera_motion` exclude each other; `zoom` combines with a rotation |
+| `movement` | string | `rotate_360`, `rotate_90`, `zoom`, `no_camera_motion`, `splash_impact`, comma-joined | `""` | Rotations and `no_camera_motion` exclude each other; `zoom` combines with a rotation. `splash_impact` (Splash impact): the splash or swirl of liquid already in the photo keeps moving, hits the piece and spins it; it excludes the rotations, can join `zoom` or `no_camera_motion`, and is ignored when the photo shows no liquid (no water is added). Empty (the default, **Auto** in the app) = the AI directs the camera, the light and the scene's motion from the photo |
 | `resolution` | string | `"HD"`, `"2K"` | `"HD"` | Exact strings; the main cost driver with duration |
 | `video_duration` | integer | 5–15 | `5` | Whole seconds |
 | `generate_audio` | boolean | `true` / `false` | `false` | Sound design on/off; free |
 | `custom_instructions` | string | free text | `""` | Plain-language direction |
 
-**Recipe — slow 360° turn from one photo at 2K, 10 seconds:**
+**Recipe — calm 360° turn from one photo at 2K, 10 seconds (half the speed of 5 s):**
 ```json
 {"first_frame": "https://cdn.example.com/ring-hero.jpg", "movement": "rotate_360", "resolution": "2K", "video_duration": 10}
 ```

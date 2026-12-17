@@ -8,7 +8,7 @@
       "name": "neuroviz",
       "source": {
         "source": "local",
-        "path": "./plugins/neuroviz"
+        "path": "./plugins/neuroviz-codex"
       },
       "policy": {
         "installation": "AVAILABLE",

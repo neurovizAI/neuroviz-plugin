@@ -4,7 +4,7 @@ _Reach for this app when a ring product photo needs to be shown worn on a realis
 
 ## What it does — and what it will NOT do
 
-**Does:** Places a ring from a product photo (public HTTPS URL) onto a model's hand. The model can be generated from scratch, or guided by an optional model reference photo. Control gender, hand (left/right), finger, ring size (XS–XL), close-up vs wider framing, white-studio vs lifestyle environment, and output tier/resolution. The ring is placed exactly as it appears in the photo — same design, same finish.
+**Does:** Places a ring from a product photo (public HTTPS URL) onto a model's hand. The model can be generated from scratch, or guided by an optional model reference photo. Control gender, hand (left/right), finger, ring size (XS–XL), close-up vs wider framing, white-studio vs lifestyle environment, and output tier (STANDARD, or PRO up to 64 Mpx) and aspect ratio. The ring is placed exactly as it appears in the photo — same design, same finish.
 
 **Will NOT do:**
 - Retouch, polish, or enhance the ring. Whatever the product photo shows is what lands on the hand.
@@ -46,8 +46,8 @@ _Reach for this app when a ring product photo needs to be shown worn on a realis
 | `model_input` | image_url | no | `""` | Optional model reference (style guide, not an exact copy). Empty = model generated |
 | `is_lifestyle` | boolean | no | `false` | `true` = lifestyle environment; `false` = white studio background |
 | `is_closeup` | boolean | no | `true` | `true` = only the hand with the ring; `false` = model's face may be visible |
-| `is_glamour` | boolean | no | `true` | "Beauty Look" polish — applies only on the HQ tiers |
-| `model_tier` | string | no | `"ViTryon SD - 1Mpx"` | Enum: `"ViTryon SD - 1Mpx"`, `"ViTryon PRO (HQ) - 4Mpx"`, `"ViTryon PRO (HQ) - 16Mpx"`. HQ tiers are newer, more precise, native resolution up to 16Mpx |
+| `is_glamour` | boolean | no | `true` | "Beauty Look": `true` = glamorous beauty shot with professional makeup, `false` = clean catalog look; applies on every tier |
+| `model_tier` | string | no | `"ViTryon STANDARD - 1Mpx"` | Enum: `"ViTryon STANDARD - 1Mpx"`, `"ViTryon STANDARD - 4Mpx"`, `"ViTryon PRO - 1Mpx"`, `"ViTryon PRO - 4Mpx"`, `"ViTryon PRO - 16Mpx"`, `"ViTryon PRO - 64Mpx"` |
 | `product_size` | string | no | `"M (Medium)"` | Enum: `"XS (Extra Small)"`, `"S (Small)"`, `"M (Medium)"`, `"L (Large)"`, `"XL (Extra Large)"` — reference size of the ring on the hand |
 | `user_instructions` | string | no | `""` | Leave blank; use only for something more specific than "put a ring on a model". Multi-language |
 | `quality` | integer | no | `80` | 50–100 (JPEG quality) |
@@ -56,14 +56,16 @@ _Reach for this app when a ring product photo needs to be shown worn on a realis
 | `lossless_webp` | string | no | `"true"` | Enum: `"false"`, `"true"` (strings) |
 | `aspect_ratio` | string | no | `"auto"` | Enum: `"auto"`, `"1:1"`, `"1:4"`, `"1:8"`, `"2:3"`, `"3:2"`, `"3:4"`, `"4:1"`, `"4:3"`, `"4:5"`, `"5:4"`, `"8:1"`, `"9:16"`, `"16:9"`, `"21:9"`. `"auto"` matches the crop's aspect |
 
+Tier guide: STANDARD is fast, with realistic metal shine, up to 4 Mpx and less fine detail than PRO. PRO is the highest precision and fidelity (most natural skin, light and colours, and the ring on the asked finger most often), up to 64 Mpx; the PRO sizes are about 1, 4, 16 and 64 megapixels (1K, 2K, 4K and 8K), and larger sizes take longer and use more credits. Older tier names are still accepted and map to PRO at the same size.
+
 **Recipe 1 — clean catalog hand shot (cheapest, defaults do the work):**
 ```json
 {"jewelry_photo_1": "https://cdn.example.com/solitaire.jpg"}
 ```
 
-**Recipe 2 — lifestyle social shot guided by a model reference, HQ, portrait crop:**
+**Recipe 2 — lifestyle social shot guided by a model reference, PRO 4 Mpx, portrait crop:**
 ```json
-{"jewelry_photo_1": "https://cdn.example.com/gold-band.jpg", "model_input": "https://cdn.example.com/model-ref.jpg", "is_lifestyle": true, "is_closeup": false, "model_tier": "ViTryon PRO (HQ) - 4Mpx", "aspect_ratio": "4:5"}
+{"jewelry_photo_1": "https://cdn.example.com/gold-band.jpg", "model_input": "https://cdn.example.com/model-ref.jpg", "is_lifestyle": true, "is_closeup": false, "model_tier": "ViTryon PRO - 4Mpx", "aspect_ratio": "4:5"}
 ```
 
 **Recipe 3 — men's signet ring, index finger of the left hand, large size:**
@@ -71,9 +73,9 @@ _Reach for this app when a ring product photo needs to be shown worn on a realis
 {"jewelry_photo_1": "https://cdn.example.com/signet.jpg", "ring_gender": "male", "ring_finger": "index", "ring_hand": "left", "product_size": "L (Large)", "model_input": "https://cdn.example.com/male-hand-ref.jpg"}
 ```
 
-**Recipe 4 — A/B candidate at max native resolution (one result per run; submit it several times to compare, each run charged separately):**
+**Recipe 4 — A/B candidate at 16 Mpx (one result per run; submit it several times to compare, each run charged separately):**
 ```json
-{"jewelry_photo_1": "https://cdn.example.com/halo-ring.jpg", "model_tier": "ViTryon PRO (HQ) - 16Mpx"}
+{"jewelry_photo_1": "https://cdn.example.com/halo-ring.jpg", "model_tier": "ViTryon PRO - 16Mpx"}
 ```
 
 ## Common failures -> cause -> fix
@@ -93,11 +95,10 @@ _Reach for this app when a ring product photo needs to be shown worn on a realis
 
 ## Cost notes
 
-- **Base: 20 credits** at the default `"ViTryon SD - 1Mpx"` tier.
-- `model_tier` changes the price:
-  - `"ViTryon PRO (HQ) - 4Mpx"` → **+20** (40 total)
-  - `"ViTryon PRO (HQ) - 16Mpx"` → **+60** (80 total)
-- **Each run returns one result and is charged once**; to compare several looks, submit several runs, each charged separately (e.g. 3 runs at the 4Mpx tier ≈ 3 x 40 = 120 credits).
-- **Regeneration**: 7 credits base; HQ tiers carry their own regeneration surcharges (8 for 4Mpx, 19 for 16Mpx).
+- **Base: 20 credits** per run at the default `"ViTryon STANDARD - 1Mpx"` tier.
+- `model_tier` sets the price per run (credits): STANDARD 1 Mpx **20**, STANDARD 4 Mpx **40**, PRO 1 Mpx **20**, PRO 4 Mpx **40**, PRO 16 Mpx **80**, PRO 64 Mpx **200**.
+- Discounted regeneration (credits): STANDARD 1 Mpx **7**, STANDARD 4 Mpx **15**, PRO 1 Mpx **7**, PRO 4 Mpx **14**, PRO 16 Mpx **26**, PRO 64 Mpx **69**.
+- **Each run returns one result and is charged once**; to compare several looks, submit several runs, each charged separately (e.g. 3 runs at PRO 4 Mpx = 3 x 40 = 120 credits).
+- Cost-efficient loop: settle `product_size`, the finger and the framing at `"ViTryon STANDARD - 1Mpx"`, then produce the deliverable once at a PRO tier.
 - `quality`, `dpi`, `extension`, `lossless_webp`, `aspect_ratio`, framing booleans, and instructions do not affect price.
 - Enum strings must be copied exactly (case and spacing included, e.g. `"M (Medium)"`) — off-spec values are rejected before any charge. Use `estimate_run_cost` for the exact figure.

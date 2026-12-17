@@ -9,7 +9,7 @@ _Reach for this app when a product photo of a complete wrist watch (dress, sport
 - The model can come from an optional reference image URL or be generated automatically (steered by `gender` and `user_instructions`).
 - Renders either a tight wrist close-up (best for dial detail — the default) or a wider shot of the model, on a clean studio-white background or in a described lifestyle scene.
 - Scales the watch on the wrist via a size selector (`XS` to `XL`).
-- Outputs an image at three quality tiers up to 16Mpx native (~4000×4000), with one result per run and full output control (aspect ratio, format, JPEG quality, DPI).
+- Outputs an image at STANDARD (up to 4 Mpx) and PRO (up to 64 Mpx) quality tiers, with one result per run and full output control (aspect ratio, format, JPEG quality, DPI).
 
 **Will NOT do:**
 - Retouch, polish, or enhance the watch — it is placed as-is, flaws included.
@@ -45,7 +45,7 @@ _Reach for this app when a product photo of a complete wrist watch (dress, sport
 
 ## Parameter playbook
 
-Exact schema names and values (base cost 20 credits; enum strings must match case-exactly, including the parenthetical parts; omitted optional parameters use their defaults):
+Exact schema names and values (base cost 20 credits; enum strings must match case-exactly, including the parenthetical parts of other values such as `product_size`; omitted optional parameters use their defaults):
 
 | Parameter | Type | Values / range | Default | Notes |
 |---|---|---|---|---|
@@ -56,21 +56,21 @@ Exact schema names and values (base cost 20 credits; enum strings must match cas
 | `is_lifestyle` | boolean | `true`/`false` | `true` | `true` = real-world scene (describable in `user_instructions`); `false` = studio white |
 | `is_closeup` | boolean | `true`/`false` | `true` | `true` = tight crop around hand/wrist (best dial detail); `false` = more of the model |
 | `gender` | string | `"female"`, `"male"` | `"female"` | Model's gender |
-| `model_tier` | string | `"ViTryon SD - 1Mpx"`, `"ViTryon PRO (HQ) - 4Mpx"`, `"ViTryon PRO (HQ) - 16Mpx"` | `"ViTryon SD - 1Mpx"` | ~1024², ~2000², ~4000² native output; PRO tiers are more precise and cost more |
+| `model_tier` | string | `"ViTryon STANDARD - 1Mpx"`, `"ViTryon STANDARD - 4Mpx"`, `"ViTryon PRO - 1Mpx"`, `"ViTryon PRO - 4Mpx"`, `"ViTryon PRO - 16Mpx"`, `"ViTryon PRO - 64Mpx"` | `"ViTryon STANDARD - 1Mpx"` | STANDARD is fast, with realistic metal shine, up to 4 Mpx and less fine detail than PRO. PRO is the highest precision and fidelity (most natural skin, light and colours), up to 64 Mpx (sizes about 1K, 2K, 4K and 8K); larger sizes take longer and use more credits. Older tier names are still accepted and map to PRO at the same size |
 | `aspect_ratio` | string | `"auto"`, `"1:1"`, `"1:4"`, `"1:8"`, `"2:3"`, `"3:2"`, `"3:4"`, `"4:1"`, `"4:3"`, `"4:5"`, `"5:4"`, `"8:1"`, `"9:16"`, `"16:9"`, `"21:9"` | `"auto"` | `auto` matches the input crop |
 | `extension` | string | `"png"`, `"jpg"`, `"webp"` | `"png"` | Output format |
 | `quality` | integer | 50–100 | `80` | JPEG quality (applies with `"jpg"`) |
 | `lossless_webp` | string | `"false"`, `"true"` | `"true"` | **String enum, not boolean** (applies with `"webp"`) |
 | `dpi` | integer | 72–300 | `300` | Print metadata |
 
-**Recipe — clean catalog shot, auto-generated model, budget tier:**
+**Recipe — clean catalog shot, auto-generated model, default STANDARD 1 Mpx tier:**
 ```json
 {
   "input_image_1": "https://cdn.example.com/diver-watch.jpg",
   "is_lifestyle": false,
   "is_closeup": true,
   "gender": "male",
-  "model_tier": "ViTryon SD - 1Mpx"
+  "model_tier": "ViTryon STANDARD - 1Mpx"
 }
 ```
 
@@ -81,7 +81,7 @@ Exact schema names and values (base cost 20 credits; enum strings must match cas
   "is_lifestyle": true,
   "is_closeup": true,
   "user_instructions": "elegant evening cafe setting, warm light, model with dark hair and a tailored blazer",
-  "model_tier": "ViTryon PRO (HQ) - 4Mpx"
+  "model_tier": "ViTryon PRO - 4Mpx"
 }
 ```
 
@@ -96,11 +96,11 @@ Exact schema names and values (base cost 20 credits; enum strings must match cas
 }
 ```
 
-**Recipe — print-ready hero at maximum native resolution:**
+**Recipe — print-ready hero at PRO 16 Mpx:**
 ```json
 {
   "input_image_1": "https://cdn.example.com/luxury-chrono.jpg",
-  "model_tier": "ViTryon PRO (HQ) - 16Mpx",
+  "model_tier": "ViTryon PRO - 16Mpx",
   "is_lifestyle": false,
   "extension": "jpg",
   "quality": 95,
@@ -118,14 +118,14 @@ Exact schema names and values (base cost 20 credits; enum strings must match cas
 - **Output doesn't match the reference's framing** -> toggle/reference mismatch: wide reference + `is_closeup: true` crops to the wrist; close-up reference + `is_closeup: false` invents more of the person; lifestyle reference + `is_lifestyle: false` strips the scene; studio reference + `is_lifestyle: true` invents one -> align both booleans with the reference's actual framing and setting.
 - **Model isn't the exact person from the reference** -> expected pixel-preservation, but the reference is a style reference and the photo is regenerated -> expected behavior; the result is similar, not identical — communicate this rather than re-running.
 - **Wrong watch chosen from a multi-watch photo** -> ambiguous source -> crop to the single watch before hosting, or disambiguate in `user_instructions` ("use the gold one").
-- **Muddy dial markings / lost strap texture** -> soft or small source image, or the budget tier at large display sizes -> pass a ≥2000px-smallest-side URL, crop tighter, and step up to `"ViTryon PRO (HQ) - 4Mpx"` or `"ViTryon PRO (HQ) - 16Mpx"`.
+- **Muddy dial markings / lost strap texture** -> soft or small source image, or a STANDARD tier at large display sizes -> pass a ≥2000px-smallest-side URL, crop tighter, and step up to `"ViTryon PRO - 4Mpx"` or `"ViTryon PRO - 16Mpx"`.
 - **Result is off-brief in styling** -> placement commands in `user_instructions` ("place the watch on the model") confuse generation -> restrict instructions to model/scene preferences (hair, skin, lighting, styling, environment with `is_lifestyle: true`) or leave blank.
 - **Watch looks scratched/dirty in an otherwise good result** -> the app reproduces the watch as-is; debris can even be misread as detail -> clean and re-shoot, or run **Jewelry Retoucher Precision** (clean photo) / **Jewelry Retoucher Rescue** (worn piece) first, then try on the retouched output's URL.
 
 ## Cost notes
 
-- **Base: 20 credits** at the default `"ViTryon SD - 1Mpx"` tier.
-- `model_tier` surcharges: `"ViTryon PRO (HQ) - 4Mpx"` **+20** (total 40); `"ViTryon PRO (HQ) - 16Mpx"` **+60** (total 80). No other parameter carries a credit rule.
-- Each run returns one result and is **charged once** — e.g. comparing 4 looks at the 4Mpx tier takes 4 separate runs = 4 × 40 = 160 credits.
-- Discounted regeneration pricing exists for re-running: 7 credits base, with tier-specific regeneration rates of 8 (4Mpx) and 19 (16Mpx) attached to the PRO rules — use `estimate_run_cost` for the exact charge on any run.
-- Economical workflow: explore composition/model/scene at `"ViTryon SD - 1Mpx"` (20/run), then produce the final at a PRO tier; submit extra runs only when genuinely comparing looks, since each run is charged separately.
+- **Base: 20 credits** at the default `"ViTryon STANDARD - 1Mpx"` tier.
+- `model_tier` sets the price per run (credits): STANDARD 1 Mpx **20**, STANDARD 4 Mpx **40**, PRO 1 Mpx **20**, PRO 4 Mpx **40**, PRO 16 Mpx **80**, PRO 64 Mpx **200**. No other parameter carries a credit rule.
+- Each run returns one result and is **charged once** — e.g. comparing 4 looks at the 4 Mpx size takes 4 separate runs = 4 × 40 = 160 credits.
+- Discounted regeneration (credits): STANDARD 1 Mpx **7**, STANDARD 4 Mpx **15**, PRO 1 Mpx **7**, PRO 4 Mpx **14**, PRO 16 Mpx **26**, PRO 64 Mpx **69** — use `estimate_run_cost` for the exact charge on any run.
+- Economical workflow: explore composition/model/scene at `"ViTryon STANDARD - 1Mpx"` (20/run), then produce the final at a PRO tier; submit extra runs only when genuinely comparing looks, since each run is charged separately.

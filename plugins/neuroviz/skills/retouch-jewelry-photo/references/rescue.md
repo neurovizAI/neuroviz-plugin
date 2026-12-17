@@ -17,7 +17,7 @@ Choose Rescue when **either** is true: the photo is poor, OR the piece has visib
 
 | Don't choose Rescue for... | Use instead |
 |---|---|
-| Sharp, high-res photo of a clean, flawless piece needing maximum faithful detail | **Jewelry Retoucher Precision** — preserves rather than reconstructs, up to 16 Mpx |
+| Sharp, high-res photo of a clean, flawless piece needing maximum faithful detail | **Jewelry Retoucher Precision** — preserves rather than reconstructs, up to 64 Mpx |
 | Targeted tweaks to an already-retouched, rendered, or edited image | **Jewelry Modifier Pro** — it changes only the named elements; a full Rescue re-process makes smooth renders look artificial or "painted". Never tell the user to reshoot or downgrade to an unedited photo in this case. |
 | Bold, saturated marketing look from an already-clean photo | **Jewelry Retoucher Vivid** |
 | Jewelry on a model / try-on | **Rings Try On**, **Earrings Try On**, **Necklace Try - On**, **Bracelet Try-ON**, or **Watch Try-On** |
@@ -60,6 +60,7 @@ Exact names and enum values (copy enum strings exactly; off-spec values are reje
 - `bg_mode` (string, default `"off"`): `"off"` | `"solid"` | `"transparent"` (+3 credits for solid/transparent); `bg_color` (string, default `"#ffffff"`); `bg_shadow` (boolean, default `true`, free) adds a natural contact shadow on solid backgrounds.
 - `framing_enabled` (boolean, default `false`) + `framing_pad_top` / `framing_pad_right` / `framing_pad_bottom` / `framing_pad_left` (numbers 0–100, default 15): crop-and-reframe with per-side padding as percent of the item's longest side; keeps the selected `aspect_ratio`, never scales the item. Free.
 - `retouch_gemstones` (boolean, default `true`): `true` retouches the stone surfaces carefully (dust, lint, smudges, fine scratches) and keeps natural inclusions; `false` leaves the stones exactly as photographed (metal and background are still retouched).
+- `keep_background` (boolean, default `false`, free): `true` keeps the photo's own background, surface and lighting; the jewelry still gets the full retouch, and dust, lint and small marks on the background are cleaned. `false` removes the background and places the piece on a clean white background. With `true`, `bg_mode` is ignored (treated as `"off"` and never charged), `bg_shadow` and framing do nothing, and an `aspect_ratio` other than the photo's extends the setting to fill the frame. Works on PRO and STANDARD.
 - `debanding` (boolean, default `false`, +1 credit, PRO only — STANDARD results do not need it and it is switched off): kills wave-like patterns on polished metal/gradients; may soften texture or stone detail, so you receive both original and de-banded versions.
 - Output: `extension` `"png"` | `"jpg"` | `"webp"` (default `"png"`); `quality` (integer 50–100, default 70, JPEG); `lossless_webp` `"false"` | `"true"` (default `"true"`, webp only); `dpi` (integer 72–300, default 300).
 
@@ -97,6 +98,7 @@ Exact names and enum values (copy enum strings exactly; off-spec values are reje
 - **Orientation wrong in output** -> rotated source and/or excess empty background -> rotate the file upright and crop close before hosting.
 - **Piece still not clean enough** -> severe damage or extreme photo limits single-pass recovery -> provide a clearer/better-lit source of the same piece and describe the residual problem ("remove scratches on the band", "clean up the tarnish").
 - **Gemstone too smooth / lost inclusions** -> the result is generated; `retouch_gemstones: true` (the default) cleans only the stone surfaces and keeps inclusions -> set it `false` to leave the stones exactly as photographed.
+- **Background was replaced, but the listing needs the photo's own setting (a styled surface, a display, props)** -> by default the background is removed and the piece is placed on clean white -> resubmit with `"keep_background": true`; no instructions are needed.
 - **Specks rendered as extra tiny stones** -> dirt/debris in channels reads as set stones -> physically clean the piece before shooting; or state "the marks along the side rail are dirt, not stones — remove them"; verify stone count before publishing.
 - **Engraving/hallmark redrawn or moved** -> marking not sharp/legible in source, so it was rebuilt -> provide a straight-on, glare-free close-up and an explicit keep-instruction; for hallmark-critical work use **Jewelry Retoucher Precision** with a sharp photo of a clean piece. Never publish a result with an altered karat or maker's mark.
 - **Subject cropped in output** -> `aspect_ratio` orientation does not match the input -> pick the enum size matching the source's orientation (or use `framing_enabled` with padding).

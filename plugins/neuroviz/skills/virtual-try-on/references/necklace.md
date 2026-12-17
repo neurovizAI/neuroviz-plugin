@@ -7,8 +7,8 @@ _Reach for this app to put a necklace, pendant, chain, or choker from a product 
 **Does:**
 - Places one necklace product (chain, pendant, choker, statement piece, or a layered look shot together) onto a model's neck and chest.
 - Model handling: pass your own model reference URL via `model_input`, or omit it and a model is generated. The generated model looks like the same person as the reference, but the photo is regenerated — pose, framing, and fine details may differ.
-- Scale control via `product_size` (XS–XL), neck-and-chest framing via `is_closeup`, lifestyle vs. studio background via `is_lifestyle`, polished vs. natural model finish via ` beauty_look` (HQ tiers only).
-- Three quality tiers up to 16 Mpx native, one result per run, aspect-ratio control, PNG/JPG/WebP output with DPI and JPEG-quality settings.
+- Scale control via `product_size` (XS–XL), neck-and-chest framing via `is_closeup`, lifestyle vs. studio background via `is_lifestyle`, polished vs. natural model finish via ` beauty_look`.
+- STANDARD and PRO tiers up to 64 Mpx, one result per run, aspect-ratio control, PNG/JPG/WebP output with DPI and JPEG-quality settings.
 
 **Will NOT do:**
 - Retouch, polish, or enhance the necklace — it is placed exactly as it appears in the source photo.
@@ -65,8 +65,8 @@ Exact names and values from the schema. Omitted optionals use their defaults.
 | `gender` | string | `"female"` | `"female"`, `"male"` |
 | `is_closeup` | boolean | `true` | `true` = focus on neck and chest, `false` = show more of the model |
 | `is_lifestyle` | boolean | `false` | `true` = lifestyle background, `false` = clean studio |
-| ` beauty_look` | boolean | `true` | polished editorial finish; applies only to HQ tiers |
-| `model_tier` | string | `"ViTryon SD - 1Mpx"` | `"ViTryon SD - 1Mpx"`, `"ViTryon PRO (HQ) - 4Mpx"`, `"ViTryon PRO (HQ) - 16Mpx"` |
+| ` beauty_look` | boolean | `true` | `true` = glamorous beauty shot with professional makeup, `false` = clean catalog look; applies on every tier |
+| `model_tier` | string | `"ViTryon STANDARD - 1Mpx"` | `"ViTryon STANDARD - 1Mpx"`, `"ViTryon STANDARD - 4Mpx"`, `"ViTryon PRO - 1Mpx"`, `"ViTryon PRO - 4Mpx"`, `"ViTryon PRO - 16Mpx"`, `"ViTryon PRO - 64Mpx"` |
 | `aspect_ratio` | string | `"auto"` | `"auto"`, `"1:1"`, `"1:4"`, `"1:8"`, `"2:3"`, `"3:2"`, `"3:4"`, `"4:1"`, `"4:3"`, `"4:5"`, `"5:4"`, `"8:1"`, `"9:16"`, `"16:9"`, `"21:9"` |
 | `user_instructions` | string | empty | model preferences only (hair, skin, lighting, styling), any language |
 | `extension` | string | `"png"` | `"png"`, `"jpg"`, `"webp"` |
@@ -74,27 +74,27 @@ Exact names and values from the schema. Omitted optionals use their defaults.
 | `dpi` | integer | `300` | 72–300 |
 | `quality` | integer | `80` | 50–100 (JPEG only) |
 
-Tier guide: `"ViTryon SD - 1Mpx"` ≈ 1024x1024 drafts; `"ViTryon PRO (HQ) - 4Mpx"` ≈ 2000x2000; `"ViTryon PRO (HQ) - 16Mpx"` ≈ 4000x4000 native. PRO (HQ) tiers are the higher-precision option and the only ones where ` beauty_look` applies.
+Tier guide: STANDARD is fast, with realistic metal shine, up to 4 Mpx and less fine detail than PRO. PRO is the highest precision and fidelity (most natural skin, light and colours), up to 64 Mpx; the PRO sizes are about 1, 4, 16 and 64 megapixels (1K, 2K, 4K and 8K), and larger sizes take longer and use more credits. Older tier names are still accepted and map to PRO at the same size.
 
 **Recipe 1 — standard catalog close-up, generated model, cheap draft:**
 ```json
 {"jewelry_photo_1": "https://example.com/pendant.jpg"}
 ```
-(Defaults give a close-up on a studio background, female model, SD tier.)
+(Defaults give a close-up on a studio background, female model, STANDARD 1 Mpx tier.)
 
 **Recipe 2 — final listing image, petite pendant, portrait crop:**
 ```json
-{"jewelry_photo_1": "https://example.com/dainty-pendant.jpg", "product_size": "S (Small)", "model_tier": "ViTryon PRO (HQ) - 4Mpx", "aspect_ratio": "4:5"}
+{"jewelry_photo_1": "https://example.com/dainty-pendant.jpg", "product_size": "S (Small)", "model_tier": "ViTryon PRO - 4Mpx", "aspect_ratio": "4:5"}
 ```
 
 **Recipe 3 — lifestyle wide shot with own model reference, statement piece:**
 ```json
-{"jewelry_photo_1": "https://example.com/statement-necklace.jpg", "product_size": "L (Large)", "model_input": "https://example.com/model-vneck-bare-neck.jpg", "is_closeup": false, "is_lifestyle": true, "model_tier": "ViTryon PRO (HQ) - 16Mpx", "user_instructions": "soft golden-hour lighting"}
+{"jewelry_photo_1": "https://example.com/statement-necklace.jpg", "product_size": "L (Large)", "model_input": "https://example.com/model-vneck-bare-neck.jpg", "is_closeup": false, "is_lifestyle": true, "model_tier": "ViTryon PRO - 16Mpx", "user_instructions": "soft golden-hour lighting"}
 ```
 
 **Recipe 4 — natural-look male model, chain, print-ready JPG:**
 ```json
-{"jewelry_photo_1": "https://example.com/curb-chain.jpg", "gender": "male", " beauty_look": false, "model_tier": "ViTryon PRO (HQ) - 4Mpx", "extension": "jpg", "quality": 95}
+{"jewelry_photo_1": "https://example.com/curb-chain.jpg", "gender": "male", " beauty_look": false, "model_tier": "ViTryon PRO - 4Mpx", "extension": "jpg", "quality": 95}
 ```
 
 ## Common failures -> cause -> fix
@@ -109,16 +109,15 @@ Tier guide: `"ViTryon SD - 1Mpx"` ≈ 1024x1024 drafts; `"ViTryon PRO (HQ) - 4Mp
 - **Old necklace from the reference interferes** -> reference model already wearing a chain -> use a bare-neck reference or omit `model_input`.
 - **Result framing does not match the reference** -> `is_closeup` contradicts the reference: `true` crops to neck/chest even from a wide reference; `false` regenerates more of the model from a neck close-up reference -> align `is_closeup` with the shot you want, and keep `user_instructions` consistent with it.
 - **Background does not match the reference** -> `is_lifestyle` contradicts the reference type -> `true` for a lifestyle environment, `false` for clean studio.
-- **Skin/makeup too polished or too plain** -> ` beauty_look` controls the finish (`true` = editorial, `false` = natural) — note it only takes effect on the PRO (HQ) tiers; on `"ViTryon SD - 1Mpx"` it changes nothing.
+- **Skin/makeup too polished or too plain** -> ` beauty_look` controls the finish (`true` = editorial, `false` = natural), on every tier.
 - **Model does not match the reference exactly** -> expected: the person's likeness is kept but the photo is regenerated; pose, framing, and details differ -> no configuration preserves the reference photo pixel-for-pixel.
 - **Try-on instructions confused the output** -> directives like "place the necklace on the model" in `user_instructions` fight the automatic placement -> keep `user_instructions` to model preferences only, or leave it empty for the best dynamic result.
 
 ## Cost notes
 
-- **Base: 20 credits** per run; **regeneration: 7 credits**.
-- `model_tier` `"ViTryon PRO (HQ) - 4Mpx"`: **+20 credits** (+8 on regeneration) -> 40 per run.
-- `model_tier` `"ViTryon PRO (HQ) - 16Mpx"`: **+60 credits** (+19 on regeneration) -> 80 per run.
-- `"ViTryon SD - 1Mpx"` adds nothing -> 20 per run.
-- Each run returns one result and is charged once; to compare several results, submit several runs, each charged separately (e.g., 4 SD runs = 80; 2 runs at 4Mpx = 80).
-- Cost-efficient loop: settle `product_size`, framing, and model look at `"ViTryon SD - 1Mpx"`, then produce the deliverable once at a PRO (HQ) tier (also required for ` beauty_look` to apply).
+- **Base: 20 credits** per run at the default `"ViTryon STANDARD - 1Mpx"` tier.
+- `model_tier` sets the price per run (credits): STANDARD 1 Mpx **20**, STANDARD 4 Mpx **40**, PRO 1 Mpx **20**, PRO 4 Mpx **40**, PRO 16 Mpx **80**, PRO 64 Mpx **200**.
+- Discounted regeneration (credits): STANDARD 1 Mpx **7**, STANDARD 4 Mpx **15**, PRO 1 Mpx **7**, PRO 4 Mpx **14**, PRO 16 Mpx **26**, PRO 64 Mpx **69**.
+- Each run returns one result and is charged once; to compare several results, submit several runs, each charged separately (e.g., 4 STANDARD 1 Mpx runs = 80; 2 runs at PRO 4 Mpx = 80).
+- Cost-efficient loop: settle `product_size`, framing, and model look at `"ViTryon STANDARD - 1Mpx"`, then produce the deliverable once at a PRO tier.
 - Use `estimate_run_cost` for the exact number before committing a run.

@@ -4,7 +4,7 @@ _One-line: reach for this app when the user wants earrings from a product photo 
 
 ## What it does — and what it will NOT do
 
-**Does:** Extracts the earrings (single or pair) from a product photo — any background works — sizes them, and places them on a model's ear. The model can be generated (steerable via `gender` and `user_instructions`) or guided by a `model_input` reference photo; a supplied reference produces a person who *resembles* the model, not the identical image — that resemblance-based re-render is required for correct jewelry placement. Framing is controlled by `is_closeup` (ear-area crop vs wider shot) and `is_lifestyle` (lifestyle environment vs white studio background). Output up to 16 Mpx native via `model_tier`, one result per run.
+**Does:** Extracts the earrings (single or pair) from a product photo — any background works — sizes them, and places them on a model's ear. The model can be generated (steerable via `gender` and `user_instructions`) or guided by a `model_input` reference photo; a supplied reference produces a person who *resembles* the model, not the identical image — that resemblance-based re-render is required for correct jewelry placement. Framing is controlled by `is_closeup` (ear-area crop vs wider shot) and `is_lifestyle` (lifestyle environment vs white studio background). Output up to 64 Mpx via `model_tier`, one result per run.
 
 **Will NOT do:**
 - Retouch, polish, remove scratches, or enhance the earrings — they are placed exactly as they appear in the photo.
@@ -45,7 +45,7 @@ Exact names and enum values (schema is authoritative):
 - `is_closeup` (boolean, default true) — true focuses on the ear area; false shows more of the model. Set it explicitly and keep it consistent with the model reference and instructions.
 - `is_lifestyle` (boolean, default true) — true: lifestyle environment; false: white studio background.
 - `user_instructions` (string, multiline, any language, optional, default `""`) — describe the model or environment when generating dynamically.
-- `model_tier` (string, default `"ViTryon SD - 1Mpx"`): `"ViTryon SD - 1Mpx"`, `"ViTryon PRO (HQ) - 4Mpx"`, `"ViTryon PRO (HQ) - 16Mpx"`. SD ≈ 1024x1024; HQ 4Mpx ≈ 2000x2000; HQ 16Mpx ≈ 4000x4000 native (no upscale), with more precise rendering on the HQ tiers.
+- `model_tier` (string, default `"ViTryon STANDARD - 1Mpx"`): `"ViTryon STANDARD - 1Mpx"`, `"ViTryon STANDARD - 4Mpx"`, `"ViTryon PRO - 1Mpx"`, `"ViTryon PRO - 4Mpx"`, `"ViTryon PRO - 16Mpx"`, `"ViTryon PRO - 64Mpx"`. STANDARD is fast, with realistic metal shine, up to 4 Mpx and less fine detail than PRO. PRO is the highest precision and fidelity (most natural skin, light and colours), up to 64 Mpx; the PRO sizes are about 1, 4, 16 and 64 megapixels (1K, 2K, 4K and 8K), and larger sizes take longer and use more credits. Older tier names are still accepted and map to PRO at the same size.
 - `aspect_ratio` (string, default `"auto"`): `"auto"`, `"21:9"`, `"16:9"`, `"3:2"`, `"4:3"`, `"5:4"`, `"1:1"`, `"4:5"`, `"3:4"`, `"2:3"`, `"9:16"`. `"auto"` matches the earring image's crop.
 - `quality` (integer, 50–100, default 80) — keep ≥70; 80–90 recommended
 - `dpi` (integer, 72–300, default 300) — 300 is print standard; never below 72
@@ -79,14 +79,14 @@ Recipe 2 — supplied model reference, wider studio framing:
 }
 ```
 
-Recipe 3 — HQ 4Mpx square for a marketplace listing:
+Recipe 3 — PRO 4Mpx square for a marketplace listing:
 
 ```json
 {
   "jewelry_photo_1": "https://example.com/diamond-studs.jpg",
   "earring_type": "Stud Earrings",
   "product_size": "S (Small)",
-  "model_tier": "ViTryon PRO (HQ) - 4Mpx",
+  "model_tier": "ViTryon PRO - 4Mpx",
   "aspect_ratio": "1:1",
   "extension": "jpg",
   "quality": 90
@@ -121,8 +121,8 @@ Recipe 4 — comparing looks (one result per run; submit it several times, each 
 
 ## Cost notes
 
-- Base run: **20 credits** (applies with the default `"ViTryon SD - 1Mpx"` tier).
-- `model_tier` `"ViTryon PRO (HQ) - 4Mpx"` adds **+20 credits** (40 total); `"ViTryon PRO (HQ) - 16Mpx"` adds **+60 credits** (80 total).
+- Base run: **20 credits** (applies with the default `"ViTryon STANDARD - 1Mpx"` tier).
+- `model_tier` sets the price per run (credits): STANDARD 1 Mpx **20**, STANDARD 4 Mpx **40**, PRO 1 Mpx **20**, PRO 4 Mpx **40**, PRO 16 Mpx **80**, PRO 64 Mpx **200**.
 - Each run returns one result and is charged once; to compare several looks, submit several runs, each charged separately.
-- Regeneration: 7 credits at the base tier; the HQ rules list regenerationCredits 8 (4Mpx) and 19 (16Mpx).
+- Discounted regeneration (credits): STANDARD 1 Mpx **7**, STANDARD 4 Mpx **15**, PRO 1 Mpx **7**, PRO 4 Mpx **14**, PRO 16 Mpx **26**, PRO 64 Mpx **69**.
 - Use `estimate_run_cost` with the exact parameter object for the authoritative number before running.

@@ -45,7 +45,7 @@ _Reach for this app when a bracelet product photo needs to be shown worn on a mo
 | `gender` | string | no | `female` | `female`, `male` |
 | `is_lifestyle` | boolean | no | `false` | `true` = lifestyle scene (describe it in instructions); `false` = studio white background |
 | `is_closeup` | boolean | no | `false` | `true` = wrist-area framing; `false` = wider shot |
-| `model_tier` | string | no | `ViTryon SD - 1Mpx` | `ViTryon SD - 1Mpx`, `ViTryon PRO (HQ) - 4Mpx`, `ViTryon PRO (HQ) - 16Mpx` — HQ tiers are more precise and render up to 16Mpx natively |
+| `model_tier` | string | no | `ViTryon STANDARD - 1Mpx` | `ViTryon STANDARD - 1Mpx`, `ViTryon STANDARD - 4Mpx`, `ViTryon PRO - 1Mpx`, `ViTryon PRO - 4Mpx`, `ViTryon PRO - 16Mpx`, `ViTryon PRO - 64Mpx` — STANDARD is fast with realistic metal shine, up to 4 Mpx, with less fine detail; PRO is the highest precision and fidelity (most natural skin, light and colours), up to 64 Mpx (the PRO sizes are about 1K, 2K, 4K and 8K); larger sizes take longer and use more credits. Older tier names are still accepted and map to PRO at the same size |
 | `user_instructions` | string (multiline) | no | `""` | free text, any language |
 | `aspect_ratio` | string | no | `auto` | `auto`, `1:1`, `1:4`, `1:8`, `2:3`, `3:2`, `3:4`, `4:1`, `4:3`, `4:5`, `5:4`, `8:1`, `9:16`, `16:9`, `21:9` (`auto` matches the bracelet crop) |
 | `extension` | string | no | `png` | `png`, `jpg`, `webp` |
@@ -60,13 +60,13 @@ _Reach for this app when a bracelet product photo needs to be shown worn on a mo
 }
 ```
 
-**Recipe — lifestyle social image, HQ, portrait crop (40 credits):**
+**Recipe — lifestyle social image, PRO 4 Mpx, portrait crop (40 credits):**
 ```json
 {
   "jewelry_photo_1": "https://example.com/bangle.jpg",
   "is_lifestyle": true,
   "user_instructions": "golden-hour café terrace, relaxed pose, warm natural light",
-  "model_tier": "ViTryon PRO (HQ) - 4Mpx",
+  "model_tier": "ViTryon PRO - 4Mpx",
   "aspect_ratio": "4:5"
 }
 ```
@@ -103,8 +103,8 @@ _Reach for this app when a bracelet product photo needs to be shown worn on a mo
 
 ## Cost notes
 
-- **Base: 20 credits** per run at the default `ViTryon SD - 1Mpx` tier.
-- **`model_tier` is the price driver:** `ViTryon PRO (HQ) - 4Mpx` adds +20 → **40 credits**; `ViTryon PRO (HQ) - 16Mpx` adds +60 → **80 credits**.
+- **Base: 20 credits** per run at the default `ViTryon STANDARD - 1Mpx` tier.
+- **`model_tier` is the price driver (credits per run):** `ViTryon STANDARD - 1Mpx` **20**, `ViTryon STANDARD - 4Mpx` **40**, `ViTryon PRO - 1Mpx` **20**, `ViTryon PRO - 4Mpx` **40**, `ViTryon PRO - 16Mpx` **80**, `ViTryon PRO - 64Mpx` **200**.
 - **Each run returns one result and is charged once**; to compare several looks, submit several runs, each charged separately (e.g. 3 runs at 4Mpx = 3 × 40 = 120 credits).
-- **Discounted regeneration** of a run: 7 credits base, plus 8 at the 4Mpx tier (15 total) or 19 at the 16Mpx tier (26 total).
+- **Discounted regeneration** of a run (credits): STANDARD 1 Mpx **7**, STANDARD 4 Mpx **15**, PRO 1 Mpx **7**, PRO 4 Mpx **14**, PRO 16 Mpx **26**, PRO 64 Mpx **69**.
 - Off-spec enum values are rejected before any charge. Use `estimate_run_cost` for the exact number before running.

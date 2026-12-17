@@ -8,7 +8,7 @@ _Reach for this app when you have ONE finished product photo and need an afforda
 
 **Will NOT do:**
 - Use a second image. There is no last frame: it cannot transition between two pictures or end on a chosen frame.
-- Guarantee a full 360° loop. A one-photo spin may cover less than a full circle and may not end on its starting frame. For a correct back view, use **All In One Video Suite PRO** or **All In One Video Suite ULTRA** with a real photo of the back as the last frame.
+- Guarantee a seamless 360° loop. Since 2026-12-13 a one-photo spin makes one complete turn in most clips, most reliably at 5 seconds (longer spins stop short more often, and a piece held in a hand swings only part of the way), but it may not end exactly on its starting frame. For a correct back view, use **All In One Video Suite PRO** or **All In One Video Suite ULTRA** with a real photo of the back as the last frame.
 - Show the true back of a piece. It has only seen the front, so the reverse side is invented.
 - Retouch or edit the photo. The video inherits every flaw in the source.
 - Produce a silent file or music. The soundtrack is always quiet ambience.
@@ -38,7 +38,7 @@ _Reach for this app when you have ONE finished product photo and need an afforda
 | Parameter | Type | Required | Default | Values / notes |
 |---|---|---|---|---|
 | `first_frame` | image_url | yes | — | Public HTTPS URL; the video's first frame; ≥800px smallest side |
-| `movement` | string | no | `""` | Keys `rotate_360`, `rotate_90`, `zoom`, `no_camera_motion`, comma-joined. Rotations and `no_camera_motion` exclude each other; `zoom` combines with a rotation. Empty = the app directs the motion |
+| `movement` | string | no | `""` | Keys `rotate_360`, `rotate_90`, `zoom`, `no_camera_motion`, comma-joined. Rotations and `no_camera_motion` exclude each other; `zoom` combines with a rotation. Empty (the default, **Auto** in the app) = the AI directs the camera, the light and the scene's motion from the photo |
 | `resolution` | string | no | `"720p"` | `"720p"` or `"1080p"` — exact strings |
 | `video_duration` | integer | no | `5` | Whole seconds, 5–15 |
 | `custom_instructions` | string | no | `""` | Plain-language motion direction |
@@ -48,9 +48,9 @@ _Reach for this app when you have ONE finished product photo and need an afforda
 {"first_frame": "https://cdn.example.com/ring-hero.jpg"}
 ```
 
-**Recipe 2 — 360° spin, 8 seconds, 1080p:**
+**Recipe 2 — 360° spin, 5 seconds, 1080p:**
 ```json
-{"first_frame": "https://cdn.example.com/pendant.jpg", "movement": "rotate_360", "resolution": "1080p", "video_duration": 8}
+{"first_frame": "https://cdn.example.com/pendant.jpg", "movement": "rotate_360", "resolution": "1080p", "video_duration": 5}
 ```
 
 **Recipe 3 — product stays still, light moves:**
@@ -64,7 +64,7 @@ _Reach for this app when you have ONE finished product photo and need an afforda
 |---|---|---|
 | "We couldn't find a subject" rejection | No clear photographic subject | Pass a real photo with one visible product |
 | Soft video, missing detail | Low-resolution, blurry or screenshot source | Pass the original high-resolution photo; consider `"1080p"` |
-| The spin does not end exactly where it started | The SD model has no last frame to pin the ending | Use **All In One Video Suite PRO** with `movement: "rotate_360"` and no last frame (it pins the start as the end), or accept the near-loop |
+| The spin stops part-way or does not end exactly where it started | SD has no last frame to pin the ending, and spins longer than 5 seconds stop short more often | Use `video_duration: 5`, or **All In One Video Suite ULTRA** with `movement: "rotate_360"` and no last frame (it ends on the opening shot), or accept the near-loop |
 | Invented back of the piece | Only the front was ever seen | **All In One Video Suite PRO** with a real back photo as `last_frame` and `back_side_image: true` |
 | Motion is not what was asked | Keyword-style instructions, or none at all | Write one plain sentence, or set an explicit `movement` key |
 | `resolution` rejected | Wrong spelling (e.g. `"1080P"`) | Use exactly `"720p"` or `"1080p"` |

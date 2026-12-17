@@ -14,8 +14,7 @@ professional jewelry pipeline, so the result keeps their actual piece.
    the attachment is supplied to it automatically, so you only choose the app
    and its non-image parameters. Never tell the user that uploads are
    unsupported. Otherwise (most hosts other than ChatGPT do not pass attachments
-   today) ask for a publicly reachable HTTPS URL of the photo, or an image
-   reference from the user's NeuroViz account at app.neuroviz.ai.
+   today) ask for a publicly reachable HTTPS URL of the photo.
 
 2. **Choose the retoucher — never guess.** Call `get_app_guide` for the
    candidate app before recommending or running it. The three retouchers differ
