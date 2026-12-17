@@ -1,7 +1,7 @@
 {
   "name": "neuroviz",
   "displayName": "NeuroViz",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Retouch jewelry and product photos, see pieces worn on a model, and make product videos, all from your own photos. Results show up in the chat.",
   "author": {
     "name": "NeuroViz",
@@ -21,14 +21,9 @@
     "ecommerce",
     "marketplace listings"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://neuroviz.ai/api-docs/mcp/",
   "supportUrl": "https://neuroviz.ai/help/",
   "privacyPolicyUrl": "https://neuroviz.ai/privacy-policy/",
-  "termsOfServiceUrl": "https://neuroviz.ai/terms-of-service/",
-  "network": {
-    "hosts": [
-      "app.neuroviz.ai"
-    ]
-  }
+  "termsOfServiceUrl": "https://neuroviz.ai/terms-of-service/"
 }
