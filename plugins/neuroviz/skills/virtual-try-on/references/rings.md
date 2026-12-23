@@ -22,7 +22,7 @@ _Reach for this app when a ring product photo needs to be shown worn on a realis
 **Don't choose it when:**
 - The ring photo needs retouching or cleanup first → **Jewelry Retoucher Precision** (clean, sharp photo) or **Jewelry Retoucher Rescue** (rough photo or worn piece), then return here with the retouched output's URL
 - The design itself should change (metal, stones, shape) → **Jewelry Modifier Pro** first, then try on the modified result
-- The photo shows earrings → **Earrings Try On**; necklace or pendant → **Necklace Try - On**; bracelet or bangle → **Bracelet Try-ON**; watch → **Watch Try-On**
+- The photo shows earrings → **Earrings Try-On**; necklace or pendant → **Necklace Try-On**; bracelet or bangle → **Bracelet Try-ON**; watch → **Watch Try-On**
 - Several jewelry types must appear together on one model → **Jewelry Set Try-On**
 
 ## Inputs that make or break the result
@@ -82,7 +82,7 @@ Tier guide: STANDARD is fast, with realistic metal shine, up to 4 Mpx and less f
 
 | Failure | Cause | Fix |
 |---|---|---|
-| "Couldn't find a ring" rejection | The image shows no ring — or shows earrings/necklace/bracelet/watch | Pass a clear ring product photo; for other types route to **Earrings Try On**, **Necklace Try - On**, **Bracelet Try-ON**, **Watch Try-On**; mixed pieces → **Jewelry Set Try-On** |
+| "Couldn't find a ring" rejection | The image shows no ring — or shows earrings/necklace/bracelet/watch | Pass a clear ring product photo; for other types route to **Earrings Try-On**, **Necklace Try-On**, **Bracelet Try-ON**, **Watch Try-On**; mixed pieces → **Jewelry Set Try-On** |
 | Ring too large or too small on the hand | `product_size` doesn't match the real piece | Set `product_size` to match (`"L (Large)"`/`"XL (Extra Large)"` for massive rings, `"S (Small)"`/`"XS (Extra Small)"` for tiny ones) and re-run — this resolves most proportion issues. A clear, straight-on, uncropped source also helps proportions read correctly |
 | Placement incorrect / ring sits at an odd angle | Source photo's orientation or angle doesn't match how the ring is worn; or only the inner band is visible | Rotate the ring image to match worn orientation and pass that URL; use a three-quarter or front-angle photo showing the outer, decorated surface |
 | Ring details changed or muddy in the result | Source too soft, ring too small in frame, or debris misread as stones | Pass a sharper, tighter-cropped URL; clean the piece before shooting; a higher `model_tier` preserves more fine detail |

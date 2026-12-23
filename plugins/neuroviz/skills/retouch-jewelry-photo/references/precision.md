@@ -4,7 +4,7 @@ _Reach for this app when the source photo is sharp and well-lit AND the piece it
 
 ## What it does — and what it will NOT do
 
-**Does:** High-fidelity retouching of professionally photographed, physically clean jewelry. It polishes metal, enhances lighting, and preserves fine engraving, prong texture, and gemstone facets exactly as photographed. Output is a clean product image (white/solid/transparent background options) at up to 64 Mpx (PRO; ULTRA up to 16 Mpx), rendered in one pass with no separate upscaling. Accepts all jewelry types including watches and timepieces (dial close-ups, full watch shots, watch-and-strap photos). Loose (unset) gemstones work too: a photo of a stone on its own needs no separate mode. Takes a metal pick and up to 3 gemstone picks (Metal & Gemstone Colors) for exact tones, and makes changes typed into `user_instructions`.
+**Does:** High-fidelity retouching of professionally photographed, physically clean jewelry. It polishes metal, enhances lighting, and preserves fine engraving, prong texture, and gemstone facets exactly as photographed. Output is a clean product image (white/solid/transparent background options) at up to 64 Mpx (PRO; STANDARD up to 4 Mpx), rendered in one pass with no separate upscaling. Accepts all jewelry types including watches and timepieces (dial close-ups, full watch shots, watch-and-strap photos). Loose (unset) gemstones work too: a photo of a stone on its own needs no separate mode. Takes a metal pick and up to 3 gemstone picks (Metal & Gemstone Colors) for exact tones, and makes changes typed into `user_instructions`.
 
 **Will NOT do:**
 - Repair or remove physical imperfections — deep scratches, dents, tarnish, oxidation, dirt, heavy fingerprints stay visible. That is by design: its goal is faithful precision, so a worn or dirty piece comes back worn and dirty.
@@ -21,8 +21,8 @@ Choose Precision **only when both are true**: the photo is sharp, well-lit, high
 | Worn, scratched, tarnished, oxidized, or dirty pieces | **Jewelry Retoucher Rescue** — cleans and recovers regardless of condition |
 | Blurry, dark, soft-focus, noisy, or low-resolution photos | **Jewelry Retoucher Rescue** — built to reconstruct rough sources |
 | Richer, saturated marketing look (deeper shadows, stronger contrast) | **Jewelry Retoucher Vivid** — Precision stays natural and true to the piece |
-| Jewelry on a model / try-on | **Rings Try On**, **Earrings Try On**, **Necklace Try - On**, **Bracelet Try-ON**, or **Watch Try-On** |
-| Creative scenes or styled backgrounds | **Creative Jewelry Photographer Vivid** |
+| Jewelry on a model / try-on | **Rings Try On**, **Earrings Try-On**, **Necklace Try-On**, **Bracelet Try-ON**, or **Watch Try-On** |
+| Creative scenes or styled backgrounds | **Creative Jewelry Photographer** (**Creative Jewelry Photographer Vivid** only when the user asks for a bold, saturated look) |
 | A completely new design or a different type of jewelry | **Jewelry Modifier Pro** (smaller changes, such as a new metal or stone, removing side stones or closing a claw, work here: put them in `user_instructions`) |
 | Minimal or no enhancement, fine control over processing strength | **AI Photo Editor Pro – Retouching & Editing V2** |
 | Targeted tweaks to an already-retouched or rendered image | **Jewelry Modifier Pro** — a full re-retouch of a rendered image looks artificial or "painted" |
@@ -52,14 +52,14 @@ Type a change into `user_instructions`, in any language, and the retoucher makes
 Exact names and enum values (schema is authoritative; copy enum strings exactly, case included):
 
 - `input_image_1` (image_url, **required**) — HTTPS URL string.
-- `model_tier` (string, default `"Retoucher STANDARD - 1Mpx"`): quality mode and output size: STANDARD (1 or 4 Mpx), PRO (HQ) (1, 4, 16 or 64 Mpx; its 1 Mpx value is `"Retoucher SD - 1Mpx"`) and ULTRA (1, 4 or 16 Mpx). Copy the value exactly from get_app's enum; its description lists each tier's price. PRO renders up to 64 Mpx and ULTRA up to 16 Mpx in one pass, and both hold fine detail better; ULTRA is the most faithful on difficult pieces. A 64 Mpx run takes longer to finish.
+- `model_tier` (string, default `"Retoucher STANDARD - 1Mpx"`): quality mode and output size: STANDARD (1 or 4 Mpx) and PRO (HQ) (1, 4, 16 or 64 Mpx; its 1 Mpx value is `"Retoucher SD - 1Mpx"`). Copy the value exactly from get_app's enum; its description lists each tier's price. PRO renders up to 64 Mpx in one pass and holds fine detail better. A 64 Mpx run takes longer to finish. The retired `Retoucher ULTRA` values are still accepted: `- 1Mpx`, `- 4Mpx` and `- 16Mpx` run as PRO of the same size at PRO's price.
 - `aspect_ratio` (string, default `"auto"`): `"auto"`, `"1:1"`, `"1:4"`, `"1:8"`, `"2:3"`, `"3:2"`, `"3:4"`, `"4:1"`, `"4:3"`, `"4:5"`, `"5:4"`, `"8:1"`, `"9:16"`, `"16:9"`, `"21:9"`. With an extreme-ratio input, never leave `"auto"` — pick the value matching the source to avoid unexpected cropping.
 - `bg_mode` (string, default `"off"`): `"off"` | `"solid"` | `"transparent"`. Solid/transparent is post-processing (+3 credits); `bg_color` (string, default `"#ffffff"`) sets the solid color; `bg_shadow` (boolean, default `true`) adds a natural contact shadow on solid backgrounds (free).
 - `framing_enabled` (boolean, default `false`) + `framing_pad_top` / `framing_pad_right` / `framing_pad_bottom` / `framing_pad_left` (numbers 0–100, default 15): crops to the item and re-frames with per-side padding as a percent of the item's longest side; output keeps the selected `aspect_ratio`, item never scaled. Free.
 - `retouch_gemstones` (boolean, default `true`): `true` retouches the stone surfaces carefully (dust, lint, smudges, fine scratches) and keeps natural inclusions; `false` leaves the stones exactly as photographed (metal and background are still retouched).
 - `vintage_jewelry` (boolean, default `false`, free): `true` is for vintage and antique pieces -- the metal is cleaned (dust, lint, fingerprints) but keeps its own finish, texture, color and soft sheen, including the darker shading in engravings and recesses, with no high polish or added shine; `false` polishes the metal to the bright, high-shine catalog finish. Works on every tier.
 - `keep_background` (boolean, default `false`, free): `true` keeps the photo's own background, surface and lighting; the jewelry still gets the full retouch, and dust, lint and small marks on the background are cleaned. `false` removes the background and places the piece on a clean white background. With `true`, `bg_mode` is ignored (treated as `"off"` and never charged), `bg_shadow` and framing do nothing, and an `aspect_ratio` other than the photo's extends the setting to fill the frame. Works on every tier.
-- `debanding` (boolean, default `false`, +1 credit): removes wave-like patterns on polished metal and smooth gradients; may soften textured surfaces or gemstone detail, so the run returns two versions (original + de-banded) to compare. Use it with STANDARD or ULTRA: PRO (`"Retoucher SD - 1Mpx"` and the `PRO (HQ)` values) renders without banding, so on PRO the pass is skipped and its credit refunded.
+- `debanding` (boolean, default `false`, +1 credit): removes wave-like patterns on polished metal and smooth gradients; may soften textured surfaces or gemstone detail, so the run returns two versions (original + de-banded) to compare. Use it with STANDARD: PRO (`"Retoucher SD - 1Mpx"` and the `PRO (HQ)` values) renders without banding, so on PRO the pass is skipped and its credit refunded.
 - Metal & Gemstone Colors: the metal pick is `metal_color` (one hex, e.g. `"#d4a574"`) plus `metal_name` (its name, e.g. `"Rose Gold"`; send both, or the metal can be misnamed); up to 3 stone slots take `gemstone_N_type` (enum, copy it exactly; it switches the slot on), `gemstone_N_color` (hex) and an optional `gemstone_N_cut` (enum; `"Not Selected"` keeps the cut as photographed). Picks override what the app reads from the photo, so they also change a piece (a white-gold pick on a yellow-gold ring makes it white gold). With several stones or metals, say in `user_instructions` which pick goes where ("Gemstone #1 is the center stone").
 - `user_instructions` (string, default `""`, any language): **leave blank for normal retouching**: the app retouches automatically, and general retouching instructions ("polish", "add sparkle") cause overexposed metal, excess sparkle and unnatural shine, especially at HQ tiers. Use it only for a change to the piece ("Make it white gold", "Remove the small side stones"), to say which colour pick goes where, or to protect a specific marking.
 - Output: `extension` `"png"` | `"jpg"` | `"webp"` (default `"png"`); `quality` (integer 50–100, default 80, JPEG); `dpi` (integer 72–300, default 300).
@@ -79,9 +79,9 @@ Exact names and enum values (schema is authoritative; copy enum strings exactly,
 {"input_image_1": "https://example.com/bracelet-4000px.jpg", "model_tier": "Retoucher PRO (HQ) - 64Mpx", "aspect_ratio": "1:1", "extension": "png"}
 ```
 
-**Recipe — most faithful 16 Mpx on a difficult polished piece, de-banded (131 credits):**
+**Recipe — 16 Mpx for a finely detailed piece (80 credits):**
 ```json
-{"input_image_1": "https://example.com/bracelet-4000px.jpg", "model_tier": "Retoucher ULTRA - 16Mpx", "debanding": true, "aspect_ratio": "1:1", "extension": "png"}
+{"input_image_1": "https://example.com/bracelet-4000px.jpg", "model_tier": "Retoucher PRO (HQ) - 16Mpx", "aspect_ratio": "1:1", "extension": "png"}
 ```
 
 **Recipe — honest listing of a natural stone, framed with tighter padding (20 credits):**
@@ -109,12 +109,11 @@ Exact names and enum values (schema is authoritative; copy enum strings exactly,
 
 - **Base: 20 credits** per run (at the default `model_tier` `"Retoucher STANDARD - 1Mpx"`). Regeneration of a run: 7 credits base.
 - `model_tier` `"Retoucher STANDARD - 4Mpx"`: **+20** (run = 40; regeneration +8).
-- `model_tier` `"Retoucher ULTRA - 1Mpx"` / `"Retoucher ULTRA - 4Mpx"` / `"Retoucher ULTRA - 16Mpx"`: **+20 / +40 / +110** (runs 40 / 60 / 130; regeneration +8 / +16 / +44).
 - `model_tier` `"Retoucher PRO (HQ) - 4Mpx"`: **+20** (run = 40; regeneration +8).
 - `model_tier` `"Retoucher PRO (HQ) - 16Mpx"`: **+60** (run = 80; regeneration +19).
 - `model_tier` `"Retoucher PRO (HQ) - 64Mpx"`: **+180** (run = 200; regeneration +62).
 - `bg_mode` `"solid"` or `"transparent"`: **+3** (also +3 on regeneration). `bg_shadow` and framing controls are free.
-- `debanding: true`: **+1** (also +1 on regeneration) on STANDARD and ULTRA. On PRO it is skipped and the credit refunded.
+- `debanding: true`: **+1** (also +1 on regeneration) on STANDARD. On PRO it is skipped and the credit refunded.
 - Each run returns one result and is charged once; to compare several results, submit several runs, each charged separately (e.g., 2 runs at 4 Mpx = 80).
 - Charge = base + every matching credit rule; call `estimate_run_cost` for the exact figure before submitting when cost matters.
 
@@ -126,6 +125,6 @@ Worked examples (single run):
 | Default tier + `bg_mode: "solid"` | 23 | 10 |
 | `"Retoucher PRO (HQ) - 4Mpx"` + `bg_mode: "transparent"` | 43 | 18 |
 | `"Retoucher PRO (HQ) - 64Mpx"` | 200 | 69 |
-| `"Retoucher ULTRA - 16Mpx"` + `debanding: true` | 131 | 52 |
+| `"Retoucher STANDARD - 4Mpx"` + `debanding: true` | 41 | 16 |
 
 Spending strategy: prototype framing, background, colours and any change request at the default `"Retoucher STANDARD - 1Mpx"` (20/run), then re-run the winning parameter set once at an HQ tier — HQ runs cost 2–10x, so never iterate at 16 or 64 Mpx.

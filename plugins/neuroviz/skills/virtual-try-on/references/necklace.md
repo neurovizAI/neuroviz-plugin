@@ -1,4 +1,4 @@
-# Necklace Try - On — Agent Guide
+# Necklace Try-On — Agent Guide
 
 _Reach for this app to put a necklace, pendant, chain, or choker from a product photo onto a model's neck — the everyday workhorse for Etsy/Amazon/Shopify listings and day-to-day social content._
 
@@ -7,7 +7,7 @@ _Reach for this app to put a necklace, pendant, chain, or choker from a product 
 **Does:**
 - Places one necklace product (chain, pendant, choker, statement piece, or a layered look shot together) onto a model's neck and chest.
 - Model handling: pass your own model reference URL via `model_input`, or omit it and a model is generated. The generated model looks like the same person as the reference, but the photo is regenerated — pose, framing, and fine details may differ.
-- Scale control via `product_size` (XS–XL), neck-and-chest framing via `is_closeup`, lifestyle vs. studio background via `is_lifestyle`, polished vs. natural model finish via ` beauty_look`.
+- Scale control via `product_size` (XS–XL), neck-and-chest framing via `is_closeup`, lifestyle vs. studio background via `is_lifestyle`, polished vs. natural model finish via `beauty_look`.
 - STANDARD and PRO tiers up to 64 Mpx, one result per run, aspect-ratio control, PNG/JPG/WebP output with DPI and JPEG-quality settings.
 
 **Will NOT do:**
@@ -24,12 +24,12 @@ _Reach for this app to put a necklace, pendant, chain, or choker from a product 
 | Necklace/pendant/chain/choker product shot -> on-model listing photo | **Choose it** |
 | Layered necklace look (all pieces in one photo, with an instruction) | **Choose it** |
 | Rings | Use **Rings Try On** |
-| Earrings | Use **Earrings Try On** |
+| Earrings | Use **Earrings Try-On** |
 | Bracelets or bangles | Use **Bracelet Try-ON** |
 | Watches | Use **Watch Try-On** |
 | Brooches, pins, non-necklace chest-worn pieces | Use **Product + Model Studio** |
 | Several jewelry types on one model in one run | Use **Jewelry Set Try-On** |
-| Exact, manual placement/size on the model (or the piece keeps getting cut off) | Use **Necklace Try-On Studio** — position and resize the necklace on a schematic model before generating |
+| Setting the placement and size on the model yourself (or the piece keeps getting cut off) | Use **Necklace Try-On Studio** — position and resize the necklace on a schematic model before generating |
 | Necklace needs cleanup/polish first | **Jewelry Retoucher Precision** (clean, sharp photo) or **Jewelry Retoucher Rescue** (rough or worn) first, then return |
 | Change the necklace's metal, stones, or length | **Jewelry Modifier Pro** first, then return |
 
@@ -54,7 +54,6 @@ _Reach for this app to put a necklace, pendant, chain, or choker from a product 
 ## Parameter playbook
 
 Exact names and values from the schema. Omitted optionals use their defaults.
-**Warning:** the beauty-look parameter name is literally `" beauty_look"` — with a leading space. Copy it verbatim, including the space.
 
 | Parameter | Type | Default | Values / range |
 |---|---|---|---|
@@ -65,7 +64,7 @@ Exact names and values from the schema. Omitted optionals use their defaults.
 | `gender` | string | `"female"` | `"female"`, `"male"` |
 | `is_closeup` | boolean | `true` | `true` = focus on neck and chest, `false` = show more of the model |
 | `is_lifestyle` | boolean | `false` | `true` = lifestyle background, `false` = clean studio |
-| ` beauty_look` | boolean | `true` | `true` = glamorous beauty shot with professional makeup, `false` = clean catalog look; applies on every tier |
+| `beauty_look` | boolean | `true` | `true` = glamorous beauty shot with professional makeup, `false` = clean catalog look; applies on every tier |
 | `model_tier` | string | `"ViTryon STANDARD - 1Mpx"` | `"ViTryon STANDARD - 1Mpx"`, `"ViTryon STANDARD - 4Mpx"`, `"ViTryon PRO - 1Mpx"`, `"ViTryon PRO - 4Mpx"`, `"ViTryon PRO - 16Mpx"`, `"ViTryon PRO - 64Mpx"` |
 | `aspect_ratio` | string | `"auto"` | `"auto"`, `"1:1"`, `"1:4"`, `"1:8"`, `"2:3"`, `"3:2"`, `"3:4"`, `"4:1"`, `"4:3"`, `"4:5"`, `"5:4"`, `"8:1"`, `"9:16"`, `"16:9"`, `"21:9"` |
 | `user_instructions` | string | empty | model preferences only (hair, skin, lighting, styling), any language |
@@ -94,22 +93,22 @@ Tier guide: STANDARD is fast, with realistic metal shine, up to 4 Mpx and less f
 
 **Recipe 4 — natural-look male model, chain, print-ready JPG:**
 ```json
-{"jewelry_photo_1": "https://example.com/curb-chain.jpg", "gender": "male", " beauty_look": false, "model_tier": "ViTryon PRO - 4Mpx", "extension": "jpg", "quality": 95}
+{"jewelry_photo_1": "https://example.com/curb-chain.jpg", "gender": "male", "beauty_look": false, "model_tier": "ViTryon PRO - 4Mpx", "extension": "jpg", "quality": 95}
 ```
 
 ## Common failures -> cause -> fix
 
 - **"No necklace found" / input rejected** -> image does not read as a necklace product shot -> pass a clear product photo of the necklace or pendant on a plain background.
-- **Wrong jewelry type in the photo** -> this app handles necklaces only -> route rings to **Rings Try On**, earrings to **Earrings Try On**, bracelets to **Bracelet Try-ON**, watches to **Watch Try-On**, brooches/pins to **Product + Model Studio**, multi-type combos to **Jewelry Set Try-On**.
+- **Wrong jewelry type in the photo** -> this app handles necklaces only -> route rings to **Rings Try On**, earrings to **Earrings Try-On**, bracelets to **Bracelet Try-ON**, watches to **Watch Try-On**, brooches/pins to **Product + Model Studio**, multi-type combos to **Jewelry Set Try-On**.
 - **Necklace too large or too small on the model** -> scale selector mismatch -> set `product_size` to match the real piece (`"L (Large)"`/`"XL (Extra Large)"` for oversized, `"S (Small)"`/`"XS (Extra Small)"` for delicate) and re-run. If the selector still cannot land the proportions, switch to **Necklace Try-On Studio** for manual position + size control. Also verify the source shows the whole piece straight-on without extreme perspective.
-- **Necklace cut off at the frame edge** -> framing/placement limits of the automatic try-on -> re-run with `is_closeup` toggled, or use **Necklace Try-On Studio**, which is built for exact placement and sizing.
+- **Necklace cut off at the frame edge** -> framing/placement limits of the automatic try-on -> re-run with `is_closeup` toggled, or use **Necklace Try-On Studio**, where you set the placement and size yourself.
 - **Pendant shape, chain style, stones, engraving, or clasp changed** -> the app reconstructs what it cannot resolve: piece small in frame, soft focus, glare hiding parts, very fine detail, or a compressed/screenshot source -> crop tighter before hosting, use the sharpest original file, diffuse the lighting; for detail that must survive exactly, retouch first with **Jewelry Retoucher Precision** (or **Jewelry Retoucher Rescue** for rough/worn photos) and run the clean result through the try-on.
 - **Necklace looks dull or worn in the result** -> the app places it exactly as photographed, no retouching -> retouch the product photo first (**Jewelry Retoucher Precision** / **Jewelry Retoucher Rescue**), then re-run.
 - **Placement looks wrong near clothing** -> the model reference's neck/chest was covered or had a high neckline -> use a reference with a visible neckline (open collar, V-neck, scoop neck) or omit `model_input`.
 - **Old necklace from the reference interferes** -> reference model already wearing a chain -> use a bare-neck reference or omit `model_input`.
 - **Result framing does not match the reference** -> `is_closeup` contradicts the reference: `true` crops to neck/chest even from a wide reference; `false` regenerates more of the model from a neck close-up reference -> align `is_closeup` with the shot you want, and keep `user_instructions` consistent with it.
 - **Background does not match the reference** -> `is_lifestyle` contradicts the reference type -> `true` for a lifestyle environment, `false` for clean studio.
-- **Skin/makeup too polished or too plain** -> ` beauty_look` controls the finish (`true` = editorial, `false` = natural), on every tier.
+- **Skin/makeup too polished or too plain** -> `beauty_look` controls the finish (`true` = editorial, `false` = natural), on every tier.
 - **Model does not match the reference exactly** -> expected: the person's likeness is kept but the photo is regenerated; pose, framing, and details differ -> no configuration preserves the reference photo pixel-for-pixel.
 - **Try-on instructions confused the output** -> directives like "place the necklace on the model" in `user_instructions` fight the automatic placement -> keep `user_instructions` to model preferences only, or leave it empty for the best dynamic result.
 

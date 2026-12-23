@@ -26,8 +26,8 @@ _Reach for this app when a product photo of a complete wrist watch (dress, sport
 | E-commerce listing, catalog, or lookbook context shots; comparing model styles or scenes on one watch | **Choose it** — use `is_lifestyle`, and submit several runs (each charged separately) to compare looks |
 | Bracelet, bangle, or fitness band with no visible watch face / time display | Don't — **Bracelet Try-ON** |
 | Ring | Don't — **Rings Try On** |
-| Earrings | Don't — **Earrings Try On** |
-| Necklace or pendant | Don't — **Necklace Try - On** (a pocket watch on a chain also often works better there, with placement described in instructions) |
+| Earrings | Don't — **Earrings Try-On** |
+| Necklace or pendant | Don't — **Necklace Try-On** (a pocket watch on a chain also often works better there, with placement described in instructions) |
 | Several jewelry types on one model in one go | Don't — **Jewelry Set Try-On** (note: full-set try-on doesn't include watches — run the watch separately here) |
 | Watch parts alone (case, strap, dial) or a watch needing cleanup/polish | Don't — **Jewelry Retoucher Precision** (clean, sharp photo) or **Jewelry Retoucher Rescue** (rough or worn one) first, then return here |
 | Change the dial, strap, or case design | Don't — **Jewelry Modifier Pro** first, then try on the modified result |
@@ -111,9 +111,9 @@ Exact schema names and values (base cost 20 credits; enum strings must match cas
 
 ## Common failures -> cause -> fix
 
-- **"No watch found" / wrong-item detection** -> the image doesn't contain a recognizable complete watch (it shows a bracelet, fitness band without a face, ring, necklace, earrings, or loose parts) -> route to the right app (**Bracelet Try-ON**, **Rings Try On**, **Necklace Try - On**, **Earrings Try On**), or for parts retouch with **Jewelry Retoucher Precision** / **Jewelry Retoucher Rescue**; for a genuine watch, pass a clear product-photo URL of the fully assembled piece.
+- **"No watch found" / wrong-item detection** -> the image doesn't contain a recognizable complete watch (it shows a bracelet, fitness band without a face, ring, necklace, earrings, or loose parts) -> route to the right app (**Bracelet Try-ON**, **Rings Try On**, **Necklace Try-On**, **Earrings Try-On**), or for parts retouch with **Jewelry Retoucher Precision** / **Jewelry Retoucher Rescue**; for a genuine watch, pass a clear product-photo URL of the fully assembled piece.
 - **Watch renders too large or too small on the wrist** -> scale mismatch -> set `product_size` to the real size (`"XS (Extra Small)"` … `"XL (Extra Large)"`) and re-run; also make sure the source shows the whole watch straight-on without heavy cropping or extreme perspective, so proportions are read correctly.
-- **Result placed the watch oddly / a pocket watch on a wrist** -> the app is optimized for wrist watches and forces wrist placement -> for a pocket watch on a chain, use **Necklace Try - On** with placement described in instructions.
+- **Result placed the watch oddly / a pocket watch on a wrist** -> the app is optimized for wrist watches and forces wrist placement -> for a pocket watch on a chain, use **Necklace Try-On** with placement described in instructions.
 - **Placement interference or artifacts near the wrist** -> the model reference already wears a watch or bracelets on the placement wrist, or a sleeve fully covers it -> pass a reference with a bare, visible placement wrist, or omit `input_image_2` entirely.
 - **Output doesn't match the reference's framing** -> toggle/reference mismatch: wide reference + `is_closeup: true` crops to the wrist; close-up reference + `is_closeup: false` invents more of the person; lifestyle reference + `is_lifestyle: false` strips the scene; studio reference + `is_lifestyle: true` invents one -> align both booleans with the reference's actual framing and setting.
 - **Model isn't the exact person from the reference** -> expected pixel-preservation, but the reference is a style reference and the photo is regenerated -> expected behavior; the result is similar, not identical — communicate this rather than re-running.

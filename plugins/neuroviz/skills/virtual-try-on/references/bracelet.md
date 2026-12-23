@@ -19,8 +19,8 @@ _Reach for this app when a bracelet product photo needs to be shown worn on a mo
 |---|---|
 | The piece is a watch or fitness band | **Watch Try-On** |
 | The piece is a ring | **Rings Try On** |
-| The piece is earrings | **Earrings Try On** |
-| The piece is a necklace or pendant | **Necklace Try - On** |
+| The piece is earrings | **Earrings Try-On** |
+| The piece is a necklace or pendant | **Necklace Try-On** |
 | Multiple jewelry types worn together in one image | **Jewelry Set Try-On** |
 | The bracelet photo needs cleanup first (scratches, dull metal, soft detail) | **Jewelry Retoucher Vivid** first, then this app with the retouched image URL |
 | The bracelet's design must change (metal, charms, length) | **Jewelry Modifier Pro** first, then this app with the modified image URL |
@@ -93,7 +93,7 @@ _Reach for this app when a bracelet product photo needs to be shown worn on a mo
 
 - **Bracelets "mixed up" / two pieces merged into one invented design** -> the source photo shows multiple bracelets and nothing disambiguates them -> add `user_instructions` explicitly stating the pieces are separate (and whether to use one or stack all), or crop the photo to the single intended bracelet and pass that URL.
 - **Bracelet renders too large or too small on the wrist** -> `product_size` doesn't match the real piece, or the photo's cropping/perspective hides its proportions -> set `product_size` (XS–XL) to match and re-run; also provide a straight-on photo showing the whole piece without heavy cropping so proportions read correctly.
-- **No bracelet detected** -> the image doesn't show a bracelet (or shows a watch, ring, necklace, or earrings) -> provide a clear bracelet product photo, or route to the correct app: **Watch Try-On**, **Rings Try On**, **Necklace Try - On**, **Earrings Try On**, or **Jewelry Set Try-On** for mixed sets.
+- **No bracelet detected** -> the image doesn't show a bracelet (or shows a watch, ring, necklace, or earrings) -> provide a clear bracelet product photo, or route to the correct app: **Watch Try-On**, **Rings Try On**, **Necklace Try-On**, **Earrings Try-On**, or **Jewelry Set Try-On** for mixed sets.
 - **Placement artifacts around the wrist** -> the model reference wears a watch or other bracelets on the placement wrist, or a sleeve fully covers it -> supply a reference with a bare, visible wrist, or omit `model_input` entirely.
 - **Result doesn't resemble the model reference** -> expected behavior: the reference guides style only. Framing mismatches make it worse -> align `is_closeup` with the reference's framing and `is_lifestyle` with its setting; set expectations that the generated person will differ.
 - **Background isn't what the reference showed** -> `is_lifestyle` contradicts the reference (studio reference with `true` adds an invented scene; lifestyle reference with `false` produces studio white) -> set the flag to match the desired background.

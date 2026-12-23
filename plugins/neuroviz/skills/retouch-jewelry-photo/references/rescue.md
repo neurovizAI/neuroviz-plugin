@@ -20,8 +20,8 @@ Choose Rescue when **either** is true: the photo is poor, OR the piece has visib
 | Sharp, high-res photo of a clean, flawless piece needing maximum faithful detail | **Jewelry Retoucher Precision** — preserves rather than reconstructs, up to 64 Mpx |
 | Targeted tweaks to an already-retouched, rendered, or edited image | **Jewelry Modifier Pro** — it changes only the named elements; a full Rescue re-process makes smooth renders look artificial or "painted". Never tell the user to reshoot or downgrade to an unedited photo in this case. |
 | Bold, saturated marketing look from an already-clean photo | **Jewelry Retoucher Vivid** |
-| Jewelry on a model / try-on | **Rings Try On**, **Earrings Try On**, **Necklace Try - On**, **Bracelet Try-ON**, or **Watch Try-On** |
-| Creative scenes or styled backgrounds | **Creative Jewelry Photographer Vivid** |
+| Jewelry on a model / try-on | **Rings Try On**, **Earrings Try-On**, **Necklace Try-On**, **Bracelet Try-ON**, or **Watch Try-On** |
+| Creative scenes or styled backgrounds | **Creative Jewelry Photographer** (**Creative Jewelry Photographer Vivid** only when the user asks for a bold, saturated look) |
 | A completely new design or a different type of jewelry | **Jewelry Modifier Pro** (smaller changes, such as a new metal or stone, removing side stones or closing a claw, work here: put them in `user_instructions`) |
 | Fine manual control over processing strength | **AI Photo Editor Pro – Retouching & Editing V2** |
 | A job needing 4–5 reference colors | Not available: Metal & Gemstone Colors takes one metal and up to 3 stones (the 5-slot Jewelry Retoucher Rescue (Legacy) was retired on 2026-11-02) |

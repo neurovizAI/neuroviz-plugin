@@ -16,9 +16,9 @@ photo, onto a model photo.
 
 2. **Pick the app by jewelry type** — one app per category:
    - Ring → **Rings Try On** (`7587c544-92e2-45c6-afa7-298fd476ae79`)
-   - Earrings → **Earrings Try On** (`791b5d3c-339d-406d-a477-e2504c434ed8`);
-     for precise placement control there is also Earrings Try-On Studio
-   - Necklace / pendant → **Necklace Try - On**
+   - Earrings → **Earrings Try-On** (`791b5d3c-339d-406d-a477-e2504c434ed8`);
+     to set their size and place yourself there is also Earrings Try-On Studio
+   - Necklace / pendant → **Necklace Try-On**
      (`e05f9ae0-7800-474a-936d-c4f68778156e`); premium hero shots →
      Necklace Try-On Studio
    - Bracelet / bangle → **Bracelet Try-ON** (`06c8c5d6-a007-4abf-b00c-3ce3cc10fa85`)

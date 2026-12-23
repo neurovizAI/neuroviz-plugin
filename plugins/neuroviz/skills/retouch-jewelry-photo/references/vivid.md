@@ -26,10 +26,10 @@ _Reach for this app when a good jewelry photo needs to become a bold, saturated 
 | Listing where the stones must stay exactly as shot | **Choose it**, set `retouch_gemstones: false` |
 | Neutral, faithful catalog look | Use **Jewelry Retoucher Precision** (faithful, up to 64 Mpx) |
 | Blurry, dark, low-quality source, or a worn/scratched/tarnished piece | Use **Jewelry Retoucher Rescue** |
-| Styled scenes and creative backgrounds in the same rich look | Use **Creative Jewelry Photographer Vivid** |
+| Styled scenes and creative backgrounds | Use **Creative Jewelry Photographer**, or **Creative Jewelry Photographer Vivid** for this same rich look |
 | A new metal or stone, removing side stones, closing a claw | **Choose it**: describe the change in `user_instructions` |
 | A completely new design or a different type of jewelry | Use **Jewelry Modifier Pro** |
-| Show the piece on a person | Use **Rings Try On** / **Earrings Try On** / **Necklace Try - On** / **Bracelet Try-ON** / **Watch Try-On** |
+| Show the piece on a person | Use **Rings Try On** / **Earrings Try-On** / **Necklace Try-On** / **Bracelet Try-ON** / **Watch Try-On** |
 
 ## Changes to the piece
 

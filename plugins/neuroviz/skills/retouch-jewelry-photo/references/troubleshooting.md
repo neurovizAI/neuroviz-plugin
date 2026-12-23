@@ -16,8 +16,8 @@ Quick rule for the three jewelry retouchers: **Precision to preserve, Rescue to 
 
 **Put jewelry or a watch on a model** (virtual try-on):
 - Rings: **Rings Try On**
-- Earrings: **Earrings Try On**; **Earrings Try-On Studio** for precise manual size/placement control
-- Necklaces and pendants: **Necklace Try - On**; **Necklace Try-On Studio** for precise manual size/placement control
+- Earrings: **Earrings Try-On**; **Earrings Try-On Studio** to set the size and place yourself
+- Necklaces and pendants: **Necklace Try-On**; **Necklace Try-On Studio** to set the size and place yourself
 - Bracelets and bangles: **Bracelet Try-ON**
 - Watches: **Watch Try-On**
 - Two or three pieces at once: **Jewelry Set Try-On**
@@ -30,16 +30,17 @@ Quick rule for the three jewelry retouchers: **Precision to preserve, Rescue to 
 - A strap, case, or dial on its own belongs in a retoucher, not a try-on.
 - The retouchers (**Jewelry Retoucher Rescue**, **Jewelry Retoucher Vivid**, **Jewelry Retoucher Precision**) all accept watches and timepieces, and **Jewelry Modifier Pro** can change a watch's appearance.
 
-**Create a styled, creative scene** around a piece: **Creative Jewelry Photographer Vivid** (richer, more saturated, deeper shadows) or **Creative Jewelry Photographer V1** (a different editorial mood).
+**Create a styled, creative scene** around a piece: **Creative Jewelry Photographer**. Choose **Creative Jewelry Photographer Vivid** only when the user asks for a bold, saturated, high-contrast look.
 
-**Turn a sketch or design concept into a photorealistic image:** **Jewelry Design Visualizer**; **Jewelry Design Visualizer V2** adds transparent-background output (`background_settings`: `"auto"`, `"transparent"`, `"opaque"`). These accept sketches and drawings only — never a real photo.
+**Turn a sketch or design concept into a photorealistic image:** **Jewelry Design Visualizer** (it always renders a background; there is no transparent output). It accepts sketches and drawings only — never a real photo.
 
 **Change the piece itself:** small changes (a new metal or stone, removing side stones, closing a claw, engraving) can be typed into a retoucher's `user_instructions`, in any language, while it retouches. A completely new design, another type of jewelry, or edits to an image that is already finished: **Jewelry Modifier Pro**.
 
-**Make a video:**
-- Animate one photo: **Product Video Creator**
-- Transition between two frames, or a correct 360 spin from a front and a back photo: **Scene Video Creator**
-- The same at up to 4K, with audio available and especially strong lifestyle video with people: **Scene Video Creator 2.0**
+**Make a video** with the **All In One Video Suite** — three AI models (SD, PRO, ULTRA), all 5–15 seconds:
+- Animate one photo at the lowest cost (720p or 1080p): **All In One Video Suite** (SD)
+- Premium camera control, a transition between two frames, or a correct front-to-back turn from a front and a back photo, up to 2K: **All In One Video Suite PRO**
+- The same at up to 4K, with fixed aspect ratios, audio on or off, and especially strong lifestyle video with people: **All In One Video Suite ULTRA**
+- The earlier video apps (**Product Video Creator**, **Scene Video Creator**, **Scene Video Creator 2.0**) still run for existing integrations; prefer the All In One Video Suite for new work.
 
 **General products, clothing, and utilities** (non-jewelry is fully supported):
 - Marketplace-ready white background for any product: **Retoucher Pro for Marketplaces**
@@ -124,11 +125,19 @@ Two distinct causes with different fixes.
 
 **Symptom:** the piece appears too large or too small on the model.
 
-**Two levels of control:**
-1. **The size parameter.** The standard try-on apps — **Rings Try On**, **Earrings Try On**, **Necklace Try - On**, **Bracelet Try-ON**, **Watch Try-On**, **Jewelry Set Try-On** — take a size enum: `"XS (Extra Small)"`, `"S (Small)"`, `"M (Medium)"`, `"L (Large)"`, `"XL (Extra Large)"`. The parameter is `product_size` (in **Jewelry Set Try-On** it is per item: `product_size_1`, `product_size_2`, `product_size_3`). Set the value matching the real piece and re-run — this resolves most sizing issues.
-2. **Manual placement.** **Necklace Try-On Studio** and **Earrings Try-On Studio** give full control: their required `frame_background` image encodes the piece's exact size and position (a composite you prepare with the piece placed and scaled on the placement reference), and the output matches the size and placement encoded there. When `product_size` in a standard try-on cannot get proportions right, these two Studio apps are the precise option — rebuild the `frame_background` composite with the correct scale.
+**Two ways to set the size:**
+1. **The size parameter.** The standard try-on apps — **Rings Try On**, **Earrings Try-On**, **Necklace Try-On**, **Bracelet Try-ON**, **Watch Try-On**, **Jewelry Set Try-On** — take a size enum: `"XS (Extra Small)"`, `"S (Small)"`, `"M (Medium)"`, `"L (Large)"`, `"XL (Extra Large)"`. The parameter is `product_size` (in **Jewelry Set Try-On** it is per item: `product_size_1`, `product_size_2`, `product_size_3`). Set the value matching the real piece and re-run — this resolves most sizing issues.
+2. **Your own placement.** In **Necklace Try-On Studio** and **Earrings Try-On Studio** you say how large the piece is and where it sits: `user_product` is an object, and its `options` place the photo on `frame_background`, a picture without jewelry (see **Placement** in each app's guide). Use them when `product_size` in a standard try-on cannot get proportions right. The result comes close to the placement, never exactly. Earrings placed on one of our ear schematics come out close at STANDARD and at PRO. For pendants, and for earrings on any other picture, STANDARD is closest: at PRO, small pendants and studs can come out larger than placed.
 
 **Source rules that also matter:** show the whole piece clearly, straight on, without heavy cropping or extreme perspective, so its proportions read correctly.
+
+### A setting seemed to have no effect
+
+**Symptom:** the run succeeded, but a setting you sent (shadow, padding, metal color, model) did not change the result.
+
+**Why:** the name is not one of this app's settings, so it was ignored and the app's own value was used. The run_app result says so in `ignored_parameters` (each with `did_you_mean` when a real setting is close) and in `warnings`; estimate_run_cost lists the same names before a run.
+
+**What to change:** copy parameter names from get_app, case included. On the retouchers, for example: `metal_color` (not `color`), `bg_shadow` (not `add_shadow`), `framing_enabled` with `framing_pad_top` / `framing_pad_bottom` / `framing_pad_left` / `framing_pad_right` (not `*_padding_percent`), and `render_model` on Jewelry Retoucher Rescue.
 
 ## 3. Input preparation rules
 
@@ -149,9 +158,9 @@ Two distinct causes with different fixes.
 - Describe the background **identically, word for word**, in every run's instructions (e.g. "deep navy background" in each one) — identical wording gives the most consistent interpretation.
 - Keep the source photos consistent too: similar lighting and distance across angles.
 - **Bulletproof route for large catalogs:** output each angle with a transparent background — `bg_mode: "transparent"` on **Jewelry Retoucher Vivid** (also available on **Jewelry Retoucher Precision** and **Jewelry Retoucher Rescue**) — and composite the cut-outs onto one background template yourself.
-- To turn multiple angles into one video, use **Scene Video Creator** or **Scene Video Creator 2.0** with two frames of the same piece. For a correct 360-degree spin in **Scene Video Creator 2.0**, pass a front photo as `first_frame`, a back photo as `last_frame`, and set `back_side_image: true`.
+- To turn multiple angles into one video, use **All In One Video Suite PRO** or **All In One Video Suite ULTRA** with two frames of the same piece. For a correct 360-degree spin, pass a front photo as `first_frame`, a back photo as `last_frame`, and set `back_side_image: true`.
 
-**Instructions parameter naming:** most apps call it `user_instructions`, but several differ (`user_prompt` in **Product + Model Studio** and **Product Video Creator**, `custom_instructions` in **Scene Video Creator 2.0** and **Fashion Studio Advanced**, `instructions_setting` in **Necklace Try-On Studio**, `additional_instructions` in **Scene Video Creator**). Always take the exact name from the target app's schema.
+**Instructions parameter naming:** most apps call it `user_instructions`, but several differ (`user_prompt` in **Product + Model Studio** and **Product Video Creator**, `custom_instructions` in the three **All In One Video Suite** tiers, **Scene Video Creator 2.0** and **Fashion Studio Advanced**, `instructions_setting` in **Necklace Try-On Studio**, `additional_instructions` in **Scene Video Creator**). Always take the exact name from the target app's schema.
 
 ## 4. Why a run might not complete
 
