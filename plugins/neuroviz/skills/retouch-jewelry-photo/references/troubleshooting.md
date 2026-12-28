@@ -131,6 +131,14 @@ Two distinct causes with different fixes.
 
 **Source rules that also matter:** show the whole piece clearly, straight on, without heavy cropping or extreme perspective, so its proportions read correctly.
 
+### The model is not the person in the supplied photo
+
+**Symptom:** the user gave a photo of their own model, and the result shows somebody similar.
+
+**Why:** by default a model photo only inspires a look-alike.
+
+**What to change:** re-run with `preserve_model_look: true`. The result then keeps that person's recognizable look, in a new natural pose. The switch adds no credits; the re-run is charged like any run. It works on **Rings Try On**, **Earrings Try-On**, **Necklace Try-On**, **Bracelet Try-ON**, **Watch Try-On**, **Jewelry Set Try-On**, **Product + Model Studio**, **Fashion Model Studio**, **Earrings Try-On Studio** and **Necklace Try-On Studio**, and needs the app's model photo. Small details can still differ, so never promise an exact copy.
+
 ### A setting seemed to have no effect
 
 **Symptom:** the run succeeded, but a setting you sent (shadow, padding, metal color, model) did not change the result.
@@ -138,6 +146,8 @@ Two distinct causes with different fixes.
 **Why:** the name is not one of this app's settings, so it was ignored and the app's own value was used. The run_app result says so in `ignored_parameters` (each with `did_you_mean` when a real setting is close) and in `warnings`; estimate_run_cost lists the same names before a run.
 
 **What to change:** copy parameter names from get_app, case included. On the retouchers, for example: `metal_color` (not `color`), `bg_shadow` (not `add_shadow`), `framing_enabled` with `framing_pad_top` / `framing_pad_bottom` / `framing_pad_left` / `framing_pad_right` (not `*_padding_percent`), and `render_model` on Jewelry Retoucher Rescue.
+
+**On the try-ons, one case is by design:** while `preserve_model_look` is `true`, the close-up, lifestyle, beauty look and full-body settings are ignored, and the framing and background follow the model photo. Use a photo framed the way the result should look, ask for another background in the instructions parameter, or turn the switch off.
 
 ## 3. Input preparation rules
 

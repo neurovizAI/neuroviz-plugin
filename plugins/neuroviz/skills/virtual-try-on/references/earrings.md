@@ -4,13 +4,13 @@ _One-line: reach for this app when the user wants earrings from a product photo 
 
 ## What it does — and what it will NOT do
 
-**Does:** Extracts the earrings (single or pair) from a product photo — any background works — sizes them, and places them on a model's ear. The model can be generated (steerable via `gender` and `user_instructions`) or guided by a `model_input` reference photo; a supplied reference produces a person who *resembles* the model, not the identical image — that resemblance-based re-render is required for correct jewelry placement. Framing is controlled by `is_closeup` (ear-area crop vs wider shot) and `is_lifestyle` (lifestyle environment vs white studio background). Output up to 64 Mpx via `model_tier`, one result per run.
+**Does:** Extracts the earrings (single or pair) from a product photo — any background works — sizes them, and places them on a model's ear. The model can be generated (steerable via `gender` and `user_instructions`) or guided by a `model_input` photo. By default the result shows a person who *resembles* that model; with `preserve_model_look: true` it keeps that person's recognizable look. Either way the picture is generated anew, in a pose that shows the earrings. Framing is controlled by `is_closeup` (ear-area crop vs wider shot) and `is_lifestyle` (lifestyle environment vs white studio background). Output up to 64 Mpx via `model_tier`, one result per run.
 
 **Will NOT do:**
 - Retouch, polish, remove scratches, or enhance the earrings — they are placed exactly as they appear in the photo.
 - Change the design — metal, stones, shape, size of the piece itself.
 - Handle other jewelry types (rings, necklaces, bracelets, watches) or several jewelry types in one run.
-- Reproduce a supplied model photo pixel-for-pixel.
+- Reproduce a supplied model photo pixel-for-pixel, not even with `preserve_model_look: true`: the person stays recognizable, but the pose is new and small details can differ.
 
 ## Choose it / don't choose it (name the better app for each "don't")
 
@@ -31,6 +31,7 @@ Choose it for: e-commerce listings, social posts, and lookbooks showing earrings
 - Prefer a product shot over a worn shot: earrings photographed on a person can sometimes be extracted, but results vary.
 - Earrings photographed on a display (a display ear or ear form, a mannequin head or bust, a stand, a card, a box) work: since 2026-11-07 only the earrings are placed on the model and the display never appears. A plain background still gives the sharpest detail.
 - `model_input` (optional): a reference without earrings already in the ears works best — existing earrings interfere with placement. Omit it entirely to have the model generated.
+- **The user wants their own model in the picture:** send `preserve_model_look: true` with `model_input`. It is off by default and costs no extra credits. The result keeps the recognizable person in the photo (face, skin tone, hair, clothes), with the background and light close to the photo, in a new natural pose that shows the earrings. While it is on, `is_closeup` and `is_lifestyle` are ignored and the framing follows the photo: for a close-up, crop the photo to the ear before hosting it. Changes to the person or the background in `user_instructions` still apply. Use a real person's photo only with that person's consent. Without a model photo the run is refused before any charge.
 - `earring_type` and `product_size` are required and drive placement and scale — see the playbook.
 - All image parameters take a publicly reachable HTTPS URL as a plain string.
 
@@ -41,7 +42,8 @@ Exact names and enum values (schema is authoritative):
 - `jewelry_photo_1` (image_url, **required**)
 - `earring_type` (string, **required**, default `"Select Earrings Type"` — a placeholder, always replace it): `"Select Earrings Type"`, `"Stud Earrings"`, `"Hoop Earrings"`, `"Drop Earrings"`, `"Dangle Earrings"`, `"Chandelier Earrings"`, `"Climber Earrings"`, `"Threader Earrings"`, `"Teardrop Earrings"`, `"Cluster Earrings"`, `"Button Earrings"`, `"Huggie Earrings"`, `"Cuff Earrings"`
 - `product_size` (string, **required**, default `"M (Medium)"`): `"XS (Extra Small)"`, `"S (Small)"`, `"M (Medium)"`, `"L (Large)"`, `"XL (Extra Large)"`
-- `model_input` (image_url, optional) — omit to generate the model
+- `model_input` (image_url, optional; required when `preserve_model_look` is true) — omit to generate the model
+- `preserve_model_look` (boolean, default false) — true: keep the person in `model_input`, and `is_closeup` and `is_lifestyle` are ignored; false: the photo only inspires a look-alike.
 - `gender` (string, default `"female"`): `"female"`, `"male"`
 - `is_closeup` (boolean, default true) — true focuses on the ear area; false shows more of the model. Set it explicitly and keep it consistent with the model reference and instructions.
 - `is_lifestyle` (boolean, default true) — true: lifestyle environment; false: white studio background.
@@ -67,16 +69,15 @@ Recipe 1 — generated model, ear close-up, lifestyle (the fast default):
 }
 ```
 
-Recipe 2 — supplied model reference, wider studio framing:
+Recipe 2 — the user's own model kept (framing and background follow the model photo):
 
 ```json
 {
   "jewelry_photo_1": "https://example.com/chandelier-earrings.jpg",
   "earring_type": "Chandelier Earrings",
   "product_size": "L (Large)",
-  "model_input": "https://example.com/model-no-earrings.jpg",
-  "is_closeup": false,
-  "is_lifestyle": false
+  "model_input": "https://example.com/own-model-no-earrings.jpg",
+  "preserve_model_look": true
 }
 ```
 
@@ -115,8 +116,9 @@ Recipe 4 — comparing looks (one result per run; submit it several times, each 
 - **Dangle/drop earrings positioned like studs, or otherwise mis-hung** -> `earring_type` left at the `"Select Earrings Type"` placeholder, or a type that doesn't match the photo -> set the enum value that actually matches the earrings.
 - **Earrings too large or too small on the ear** -> size control mismatch -> adjust `product_size` (XS–XL) and re-run; make sure `user_instructions` don't contradict the size choice (e.g. instructions saying "tiny studs" with `"XL (Extra Large)"` selected). For better proportions, show the whole piece straight-on without heavy cropping or extreme perspective; if the selector still can't nail it, use **Earrings Try-On Studio** and set the size and position yourself.
 - **Result shows a ghost of the model's own earrings or odd placement** -> the model reference already wears earrings -> provide a reference without earrings, or omit `model_input` and generate the model.
-- **Result framing doesn't match the model reference or the instructions** -> `is_closeup` conflicts with the inputs: a wide reference or wide-shot instructions with `is_closeup: true` crops to the ear; an ear close-up reference or ear-focused instructions with `is_closeup: false` generates more of the model instead of matching the reference -> align `is_closeup` with the reference framing and the instructions.
-- **Result is not the same person as the reference** -> by design: the generated person only resembles the supplied model; this is necessary for correct jewelry placement -> set that expectation with the user.
+- **Result framing doesn't match the model reference or the instructions** -> with `preserve_model_look` off, `is_closeup` conflicts with the inputs: a wide reference or wide-shot instructions with `is_closeup: true` crops to the ear; an ear close-up reference or ear-focused instructions with `is_closeup: false` generates more of the model instead of matching the reference -> align `is_closeup` with the reference framing and the instructions.
+- **Result is not the same person as the reference** -> `preserve_model_look` was off (the default), so the photo only inspired a look-alike -> re-run with `preserve_model_look: true`. With it on the person stays recognizable, but the pose is new and small details can differ; set that expectation with the user.
+- **`is_closeup` or `is_lifestyle` changed nothing** -> `preserve_model_look` is on, so the framing and background follow the model photo -> crop the model photo to the area you want, ask for another background in `user_instructions`, or turn the switch off.
 - **Pixelated or low-resolution output** -> `quality` set very low or `dpi` set very low -> use `quality` ≥ 70 (80–90 recommended) and `dpi` ≥ 72 (300 for print).
 - **Specks on the earrings rendered as extra stones** -> dust/debris in the product shot read as detail -> clean the piece and re-shoot, or note in `user_instructions` that the specks are dirt.
 

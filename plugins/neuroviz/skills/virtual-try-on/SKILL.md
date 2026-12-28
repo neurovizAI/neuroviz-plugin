@@ -28,10 +28,17 @@ photo, onto a model photo.
    (`references/rings.md`, `earrings.md`, `necklace.md`, `bracelet.md`,
    `watch.md`) cover model selection, sizing, and the common failures.
 
-3. **Model photo.** If the user has not supplied a model image and the app
-   takes one, call `list_system_images` — NeuroViz's curated preset models,
-   hands and backgrounds — and use a suitable preset URL as the parameter
-   value. Tell the user which preset you chose.
+3. **Model photo.** If the user has a photo of their own model or hand, pass
+   it as the app's model photo together with `preserve_model_look: true`: the
+   result then keeps that person, in a new pose. It is off by default, and
+   without it the photo only inspires a look-alike. While it is on, the
+   close-up, lifestyle and beauty settings are ignored and the framing follows
+   the photo.
+
+   If the user has not supplied a model image and the app takes one, call
+   `list_system_images` — NeuroViz's curated preset models, hands and
+   backgrounds — and use a suitable preset URL as the parameter value. Tell the
+   user which preset you chose.
 
 4. **Read the schema.** `get_app` for exact parameter names and enum values
    (gender, size/placement, output tier, etc.). Copy enum values exactly.
@@ -50,7 +57,9 @@ photo, onto a model photo.
 ## Facts you must not infer
 
 - Do not invent enum values (sizes, genders, tiers) — read them from `get_app`.
-- Do not promise a specific model appearance the presets do not offer.
+- Do not promise a specific model appearance the presets do not offer, or an
+  exact copy of a model photo: with `preserve_model_look: true` the person
+  stays recognizable, but the pose is new and small details can differ.
 - Only SUCCESS runs consume credits.
 
 ## When to stop or ask

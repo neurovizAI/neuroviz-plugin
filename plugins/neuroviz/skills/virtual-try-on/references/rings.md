@@ -4,13 +4,13 @@ _Reach for this app when a ring product photo needs to be shown worn on a realis
 
 ## What it does — and what it will NOT do
 
-**Does:** Places a ring from a product photo (public HTTPS URL) onto a model's hand. The model can be generated from scratch, or guided by an optional model reference photo. Control gender, hand (left/right), finger, ring size (XS–XL), close-up vs wider framing, white-studio vs lifestyle environment, and output tier (STANDARD, or PRO up to 64 Mpx) and aspect ratio. The ring is placed exactly as it appears in the photo — same design, same finish.
+**Does:** Places a ring from a product photo (public HTTPS URL) onto a model's hand. The model can be generated from scratch, guided by an optional model photo, or be the person in that photo (`preserve_model_look: true`). Control gender, hand (left/right), finger, ring size (XS–XL), close-up vs wider framing, white-studio vs lifestyle environment, and output tier (STANDARD, or PRO up to 64 Mpx) and aspect ratio. The ring is placed exactly as it appears in the photo — same design, same finish.
 
 **Will NOT do:**
 - Retouch, polish, or enhance the ring. Whatever the product photo shows is what lands on the hand.
 - Change the ring's design — metal, stones, shape, size of the piece itself.
 - Handle other jewelry types (earrings, necklaces, bracelets, watches) or multiple jewelry types in one run.
-- Reproduce a model reference exactly. The reference is a STYLE GUIDE: the output model looks similar, but pose, hand shape, and details will differ — that freedom is necessary for correct ring placement.
+- Copy a model photo exactly. By default it is a STYLE GUIDE: the output model looks similar, but pose, hand shape, and details differ. With `preserve_model_look: true` the same recognizable person or hand is kept, in a new pose that fits the ring, and small details can still differ. Never promise an exact copy.
 
 ## Choose it / don't choose it
 
@@ -32,7 +32,8 @@ _Reach for this app when a ring product photo needs to be shown worn on a realis
 - **Fill the frame.** A ring that is tiny in the photo with lots of empty background loses fine detail. Crop close before hosting and pass the cropped version's URL.
 - **Sharpness carries through.** A soft photo still runs, but fine details are lost in the result. For sharp output, pass a higher-quality source.
 - **One ring, or say which.** With multiple rings in the photo and no instructions, the choice is ambiguous. Either crop to the one ring, or set `user_instructions` like "use the ring on the left" or "place all rings together".
-- **Model reference (optional): bare hands work best.** Rings already worn in the reference can interfere with placement. Leave `model_input` empty to have the model generated. Match the reference type to `is_closeup`: a hand close-up reference pairs with `is_closeup: true`; a wider model shot pairs with `is_closeup: false` — mismatches mean more of the output is generated rather than guided by the reference.
+- **Model reference (optional): bare hands work best.** Rings already worn in the reference can interfere with placement. Leave `model_input` empty to have the model generated. While `preserve_model_look` is off, match the reference type to `is_closeup`: a hand close-up reference pairs with `is_closeup: true`; a wider model shot pairs with `is_closeup: false` — mismatches mean more of the output is generated rather than guided by the reference.
+- **The user wants their own model or hand in the picture:** send `preserve_model_look: true` with `model_input`. It is off by default and costs no extra credits. The result keeps the recognizable person in the photo (the face if it shows, skin tone, hands and nails, clothes), with the background and light close to the photo, in a new natural pose that shows the ring. While it is on, `is_closeup`, `is_lifestyle` and `is_glamour` are ignored and the framing follows the photo: for a close-up, crop the photo to the hand before hosting it. Changes to the person or the background in `user_instructions` still apply. Use a real person's photo only with that person's consent. Without a model photo the run is refused before any charge.
 - **Clean piece, neutral light.** Colored light or nearby colored surfaces shift metal/stone color; dirt specks in channels or prongs can be read as detail. Clean and neutrally lit sources keep the ring true.
 
 ## Parameter playbook
@@ -43,7 +44,8 @@ _Reach for this app when a ring product photo needs to be shown worn on a realis
 | `ring_gender` | string | no | `"female"` | Enum: `"male"`, `"female"` |
 | `ring_finger` | string | no | `"ring"` | Enum: `"thumb"`, `"index"`, `"middle"`, `"ring"`, `"pinky"`. For any non-ring finger, providing `model_input` is highly recommended |
 | `ring_hand` | string | no | `""` | Enum: `""`, `"left"`, `"right"` (empty = unspecified) |
-| `model_input` | image_url | no | `""` | Optional model reference (style guide, not an exact copy). Empty = model generated |
+| `model_input` | image_url | no | `""` | Optional model photo: a style guide, or the person to keep with `preserve_model_look`. Empty = model generated |
+| `preserve_model_look` | boolean | no | `false` | `true` = keep the person or hand in `model_input` (then required; `is_closeup`, `is_lifestyle` and `is_glamour` are ignored); `false` = the photo only inspires a look-alike |
 | `is_lifestyle` | boolean | no | `false` | `true` = lifestyle environment; `false` = white studio background |
 | `is_closeup` | boolean | no | `true` | `true` = only the hand with the ring; `false` = model's face may be visible |
 | `is_glamour` | boolean | no | `true` | "Beauty Look": `true` = glamorous beauty shot with professional makeup, `false` = clean catalog look; applies on every tier |
@@ -63,9 +65,9 @@ Tier guide: STANDARD is fast, with realistic metal shine, up to 4 Mpx and less f
 {"jewelry_photo_1": "https://cdn.example.com/solitaire.jpg"}
 ```
 
-**Recipe 2 — lifestyle social shot guided by a model reference, PRO 4 Mpx, portrait crop:**
+**Recipe 2 — lifestyle social shot, generated model, PRO 4 Mpx, portrait crop:**
 ```json
-{"jewelry_photo_1": "https://cdn.example.com/gold-band.jpg", "model_input": "https://cdn.example.com/model-ref.jpg", "is_lifestyle": true, "is_closeup": false, "model_tier": "ViTryon PRO - 4Mpx", "aspect_ratio": "4:5"}
+{"jewelry_photo_1": "https://cdn.example.com/gold-band.jpg", "is_lifestyle": true, "is_closeup": false, "model_tier": "ViTryon PRO - 4Mpx", "aspect_ratio": "4:5"}
 ```
 
 **Recipe 3 — men's signet ring, index finger of the left hand, large size:**
@@ -78,6 +80,11 @@ Tier guide: STANDARD is fast, with realistic metal shine, up to 4 Mpx and less f
 {"jewelry_photo_1": "https://cdn.example.com/halo-ring.jpg", "model_tier": "ViTryon PRO - 16Mpx"}
 ```
 
+**Recipe 5 — the user's own model or hand kept (framing and background follow the model photo):**
+```json
+{"jewelry_photo_1": "https://cdn.example.com/gold-band.jpg", "model_input": "https://cdn.example.com/own-model-bare-hands.jpg", "preserve_model_look": true, "model_tier": "ViTryon PRO - 4Mpx"}
+```
+
 ## Common failures -> cause -> fix
 
 | Failure | Cause | Fix |
@@ -87,8 +94,9 @@ Tier guide: STANDARD is fast, with realistic metal shine, up to 4 Mpx and less f
 | Placement incorrect / ring sits at an odd angle | Source photo's orientation or angle doesn't match how the ring is worn; or only the inner band is visible | Rotate the ring image to match worn orientation and pass that URL; use a three-quarter or front-angle photo showing the outer, decorated surface |
 | Ring details changed or muddy in the result | Source too soft, ring too small in frame, or debris misread as stones | Pass a sharper, tighter-cropped URL; clean the piece before shooting; a higher `model_tier` preserves more fine detail |
 | Metal or stone color shifted | Colored light/background reflecting into the metal, or glare on stones | Reshoot in neutral light on a neutral background; you may also state the true color in `user_instructions` ("the band is white gold — keep it cool silver-toned") |
-| Output model doesn't match the reference | Expected behavior — `model_input` is a style reference; pose, hand shape, and details always differ | If similar-but-not-identical is acceptable, proceed; exact model preservation is not supported |
-| Result crops to the hand but a wider scene was wanted (or vice versa) | `is_closeup` conflicts with the reference type or the instructions | Wider shot → `is_closeup: false`; hand-focused → `is_closeup: true`; keep `user_instructions` consistent with the chosen framing |
+| Output model isn't the person in the reference | `preserve_model_look` was off (the default), so the photo only inspired a look-alike | Re-run with `preserve_model_look: true`. With it on the person or hand stays recognizable, but the pose is new and small details can differ |
+| `is_closeup`, `is_lifestyle` or `is_glamour` changed nothing | `preserve_model_look` is on, so the framing, background and look follow the model photo | Crop the model photo to the area you want, ask for another background or look in `user_instructions`, or turn the switch off |
+| Result crops to the hand but a wider scene was wanted (or vice versa) | With `preserve_model_look` off, `is_closeup` conflicts with the reference type or the instructions | Wider shot → `is_closeup: false`; hand-focused → `is_closeup: true`; keep `user_instructions` consistent with the chosen framing |
 | Stray or doubled rings near the placement | The model reference's hands already wear rings | Pass a bare-hands reference URL, or omit `model_input` |
 | Wrong ring picked from a multi-ring photo | Ambiguous source with no guidance | Crop to the intended ring, or set `user_instructions` ("use the ring on the left" / "place all rings together") |
 | Request to polish/fix or redesign the ring | Out of scope — this is placement only | Retouch first: **Jewelry Retoucher Precision** or **Jewelry Retoucher Rescue**; redesign: **Jewelry Modifier Pro**; then re-run the try-on with the new output's URL |

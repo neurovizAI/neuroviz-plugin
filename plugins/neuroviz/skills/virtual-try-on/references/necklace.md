@@ -6,7 +6,7 @@ _Reach for this app to put a necklace, pendant, chain, or choker from a product 
 
 **Does:**
 - Places one necklace product (chain, pendant, choker, statement piece, or a layered look shot together) onto a model's neck and chest.
-- Model handling: pass your own model reference URL via `model_input`, or omit it and a model is generated. The generated model looks like the same person as the reference, but the photo is regenerated — pose, framing, and fine details may differ.
+- Model handling: pass a model photo URL via `model_input`, or omit it and a model is generated. By default the photo only inspires a look-alike; with `preserve_model_look: true` the result keeps that person's recognizable look, in a new pose.
 - Scale control via `product_size` (XS–XL), neck-and-chest framing via `is_closeup`, lifestyle vs. studio background via `is_lifestyle`, polished vs. natural model finish via `beauty_look`.
 - STANDARD and PRO tiers up to 64 Mpx, one result per run, aspect-ratio control, PNG/JPG/WebP output with DPI and JPEG-quality settings.
 
@@ -14,7 +14,7 @@ _Reach for this app to put a necklace, pendant, chain, or choker from a product 
 - Retouch, polish, or enhance the necklace — it is placed exactly as it appears in the source photo.
 - Change the design — metal, stones, pendant, or chain length stay as photographed. (To hang a pendant on a different chain, send that chain as `chain_photo`.)
 - Place brooches, pins, or non-necklace chest pieces; or rings, earrings, bracelets, watches.
-- Preserve the model's photo exactly — the reference is a likeness guide, not a locked image.
+- Copy the model's photo exactly, not even with `preserve_model_look: true`: the person stays recognizable, but the pose is new and small details can differ.
 - Guarantee exact pixel placement — for manual position/size control there is a dedicated Studio app (below).
 
 ## Choose it / don't choose it
@@ -42,14 +42,15 @@ _Reach for this app to put a necklace, pendant, chain, or choker from a product 
 - **Show true proportions:** whole piece visible, straight-on, no heavy cropping of the piece itself, no extreme perspective — this is how the app reads its real size.
 - **No glare:** even, diffused light so chain, setting, and stones read clearly.
 - **Model reference:** single person, ideally a bare neck (an existing necklace interferes with placement) and a visible neckline — open collar, V-neck, scoop neck. A fully covered neck/chest blocks correct placement; a high collar pushes the necklace out of its natural position. When in doubt, omit `model_input`.
+- **The user wants their own model in the picture:** send `preserve_model_look: true` with `model_input`. It is off by default and costs no extra credits. The result keeps the recognizable person in the photo (the face if it shows, skin tone, hair, clothes), with the background and light close to the photo, in a new natural pose that shows the necklace. While it is on, `is_closeup`, `is_lifestyle` and `beauty_look` are ignored and the framing follows the photo: for a close-up, crop the photo to the neck and chest before hosting it. Changes to the person or the background in `user_instructions` still apply. Use a real person's photo only with that person's consent. Without a model photo the run is refused before any charge.
 - If the photo contains multiple necklaces, disambiguate in `user_instructions` ("use the gold one" / "layer all necklaces together") or crop to the one you want before hosting.
 
 **Pre-flight checklist before spending credits:**
 1. Clean product shot of the necklace on a plain background — not worn, not on a bust, not a screenshot.
 2. Whole piece visible straight-on, sharp, filling the frame (crop before hosting if not), no glare.
 3. `product_size` reflects the piece's real-world scale.
-4. If `model_input` is set: one person, bare neck, visible neckline; otherwise omit it.
-5. `is_closeup`/`is_lifestyle` match the intended shot; `user_instructions` holds model preferences only.
+4. If `model_input` is set: one person, bare neck, visible neckline; `preserve_model_look` is `true` if the user wants that person kept. Otherwise omit it.
+5. `is_closeup`/`is_lifestyle` match the intended shot (both are ignored while `preserve_model_look` is on); `user_instructions` holds model preferences only.
 
 ## Parameter playbook
 
@@ -60,7 +61,8 @@ Exact names and values from the schema. Omitted optionals use their defaults.
 | `jewelry_photo_1` | image_url | — | required; necklace, pendant, or chain |
 | `chain_photo` | image_url | empty | optional; a chain on its own to hang the pendant on (replaces the pendant's own chain) |
 | `product_size` | string | `"M (Medium)"` | `"XS (Extra Small)"`, `"S (Small)"`, `"M (Medium)"`, `"L (Large)"`, `"XL (Extra Large)"` |
-| `model_input` | image_url | empty | optional model reference (single person, bare neck preferred) |
+| `model_input` | image_url | empty | optional model photo (single person, bare neck preferred): a style reference, or the person to keep with `preserve_model_look` |
+| `preserve_model_look` | boolean | `false` | `true` = keep the person in `model_input` (then required; `is_closeup`, `is_lifestyle` and `beauty_look` are ignored), `false` = the photo only inspires a look-alike |
 | `gender` | string | `"female"` | `"female"`, `"male"` |
 | `is_closeup` | boolean | `true` | `true` = focus on neck and chest, `false` = show more of the model |
 | `is_lifestyle` | boolean | `false` | `true` = lifestyle background, `false` = clean studio |
@@ -86,9 +88,9 @@ Tier guide: STANDARD is fast, with realistic metal shine, up to 4 Mpx and less f
 {"jewelry_photo_1": "https://example.com/dainty-pendant.jpg", "product_size": "S (Small)", "model_tier": "ViTryon PRO - 4Mpx", "aspect_ratio": "4:5"}
 ```
 
-**Recipe 3 — lifestyle wide shot with own model reference, statement piece:**
+**Recipe 3 — the user's own model kept, statement piece (framing and background follow the model photo):**
 ```json
-{"jewelry_photo_1": "https://example.com/statement-necklace.jpg", "product_size": "L (Large)", "model_input": "https://example.com/model-vneck-bare-neck.jpg", "is_closeup": false, "is_lifestyle": true, "model_tier": "ViTryon PRO - 16Mpx", "user_instructions": "soft golden-hour lighting"}
+{"jewelry_photo_1": "https://example.com/statement-necklace.jpg", "product_size": "L (Large)", "model_input": "https://example.com/own-model-vneck-bare-neck.jpg", "preserve_model_look": true, "model_tier": "ViTryon PRO - 16Mpx", "user_instructions": "soft golden-hour lighting"}
 ```
 
 **Recipe 4 — natural-look male model, chain, print-ready JPG:**
@@ -106,10 +108,11 @@ Tier guide: STANDARD is fast, with realistic metal shine, up to 4 Mpx and less f
 - **Necklace looks dull or worn in the result** -> the app places it exactly as photographed, no retouching -> retouch the product photo first (**Jewelry Retoucher Precision** / **Jewelry Retoucher Rescue**), then re-run.
 - **Placement looks wrong near clothing** -> the model reference's neck/chest was covered or had a high neckline -> use a reference with a visible neckline (open collar, V-neck, scoop neck) or omit `model_input`.
 - **Old necklace from the reference interferes** -> reference model already wearing a chain -> use a bare-neck reference or omit `model_input`.
-- **Result framing does not match the reference** -> `is_closeup` contradicts the reference: `true` crops to neck/chest even from a wide reference; `false` regenerates more of the model from a neck close-up reference -> align `is_closeup` with the shot you want, and keep `user_instructions` consistent with it.
-- **Background does not match the reference** -> `is_lifestyle` contradicts the reference type -> `true` for a lifestyle environment, `false` for clean studio.
+- **Result framing does not match the reference** -> with `preserve_model_look` off, `is_closeup` contradicts the reference: `true` crops to neck/chest even from a wide reference; `false` regenerates more of the model from a neck close-up reference -> align `is_closeup` with the shot you want, and keep `user_instructions` consistent with it.
+- **Background does not match the reference** -> with `preserve_model_look` off, `is_lifestyle` contradicts the reference type -> `true` for a lifestyle environment, `false` for clean studio.
 - **Skin/makeup too polished or too plain** -> `beauty_look` controls the finish (`true` = editorial, `false` = natural), on every tier.
-- **Model does not match the reference exactly** -> expected: the person's likeness is kept but the photo is regenerated; pose, framing, and details differ -> no configuration preserves the reference photo pixel-for-pixel.
+- **Model is not the person in the reference** -> `preserve_model_look` was off (the default), so the photo only inspired a look-alike -> re-run with `preserve_model_look: true`. With it on the person stays recognizable, but the pose is new and small details can differ; no configuration keeps the photo pixel-for-pixel.
+- **`is_closeup`, `is_lifestyle` or `beauty_look` changed nothing** -> `preserve_model_look` is on, so the framing, background and look follow the model photo -> crop the model photo to the area you want, ask for another background or look in `user_instructions`, or turn the switch off.
 - **Try-on instructions confused the output** -> directives like "place the necklace on the model" in `user_instructions` fight the automatic placement -> keep `user_instructions` to model preferences only, or leave it empty for the best dynamic result.
 
 ## Cost notes
