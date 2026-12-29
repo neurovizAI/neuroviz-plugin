@@ -46,11 +46,10 @@ You can also install it from the ChatGPT desktop app once the marketplace is add
 
 ### ChatGPT
 
-We're working on a listing in ChatGPT's plugin directory, which will install the connector and the skills in one step. Until then, if your account or workspace allows custom MCP servers:
+NeuroViz is in ChatGPT's plugin directory as [NeuroViz Jewelry Photo Studio](https://chatgpt.com/plugins/plugin_asdk_app_6b00d5c2577c81919a2e0052aff22016). This installs the connector and the skills in one step:
 
-1. Go to [chatgpt.com/plugins](https://chatgpt.com/plugins), select **+**, then **Add custom MCP server**.
-2. Name it NeuroViz and enter `https://app.neuroviz.ai/mcp`. Set authentication to OAuth, choose **Create as a plugin**, and sign in with your NeuroViz account.
-3. At [chatgpt.com/skills](https://chatgpt.com/skills), choose **Add** and upload each skill ZIP from [`downloads/`](downloads/): `retouch-jewelry-photo.zip`, `virtual-try-on.zip`, `product-video.zip` and `jewelry-scenes-and-renders.zip`.
+1. In ChatGPT, open **Plugins** in the sidebar and search for NeuroViz.
+2. Choose **Connect** (if you see **Install plugin** first, choose that) and sign in with your NeuroViz account.
 
 In ChatGPT you can attach the photo straight to your message.
 
